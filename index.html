@@ -221,6 +221,12 @@ footer{background:var(--ink);color:#e9d9df;padding:46px 0 26px;font-size:14px}.f
 .card,.add,.qt button,.ib,.btn{transition:transform .2s var(--ease),box-shadow .25s,background .2s}
 .card:active{transform:scale(.97)}.add:active{transform:scale(.86)}.qt button:active{transform:scale(.82)}.ib:active{transform:scale(.9)}
 .rip{background:rgba(255,255,255,.6)}
+.tyseg{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.tyo{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 12px;border-radius:16px;text-align:left;cursor:pointer}
+.tyo input{position:absolute;opacity:0;pointer-events:none}
+.tyo b{font-size:14px;font-weight:700}.tyo small{font-size:12px;color:var(--mut);line-height:1.4}
+.tyo:has(input:checked){background:var(--pink2);box-shadow:inset 0 0 0 2px var(--rose)}
+.ib{overflow:visible!important}.ib .rip{border-radius:50%;}#cb{z-index:2;box-shadow:0 0 0 2px #fff}
 </style>
 </head>
 <body>
@@ -256,7 +262,7 @@ footer{background:var(--ink);color:#e9d9df;padding:46px 0 26px;font-size:14px}.f
 <section id="promo" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="sh rv"><span class="eyebrow">Promo</span><h2 data-t="p_h">Lebih hemat, lebih kenyang</h2></div>
 <div class="pr">
 <div class="pc rv"><h3 data-t="p1h">Paket 4 roti Rp15.000</h3><p data-t="p1p">Mix varian apa saja. Lebih dari 4? Tiap kelipatan 4 tetap Rp15.000.</p><a class="code" href="#menu" data-t="p1c">Racik sekarang</a><span class="big">🥯</span></div>
-<div class="pc rv" style="--d:.1s"><h3 data-t="p2h">Diskon 10%</h3><p data-t="p2p">Untuk pesanan pertamamu. Klik kode untuk menerapkan.</p><span class="code" data-code="LIN10">LIN10</span><span class="big">🧁</span></div>
+
 <div class="pc rv" style="--d:.2s"><h3 data-t="p3h">Gratis ongkir dalam GPI</h3><p data-t="p3p">Minimal order 1 paket (4 roti). Luar GPI ongkir tergantung jarak.</p><a class="code" href="#kontak" data-t="p3c">Info antar</a><span class="big">🛵</span></div>
 </div></div></section>
 
@@ -303,7 +309,7 @@ footer{background:var(--ink);color:#e9d9df;padding:46px 0 26px;font-size:14px}.f
 
 <section id="ulasan"><div class="wrap"><div class="sh rv"><span class="eyebrow" data-t="r_eye">Ulasan</span><h2 data-t="r_h">Kata mereka</h2></div><div class="rvs" id="rvs"></div><p class="smp" data-t="r_smp">* Contoh tampilan ulasan — ganti dengan ulasan pelanggan asli sebelum dipublikasikan.</p></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="club rv"><div><h2 data-t="cl_h">Gabung Lin Club</h2><p data-t="cl_p">Dapatkan kode LIN10 dan kabar menu baru langsung di inbox-mu.</p></div><form id="clf"><input type="email" required data-tp="cl_in" placeholder="Email kamu" aria-label="Email"><button class="btn sm" type="submit" data-t="cl_btn">Gabung</button></form></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="club rv"><div><h2 data-t="cl_h">Gabung Lin Club</h2><p data-t="cl_p">Dapatkan kabar menu baru dan promo langsung di inbox-mu.</p></div><form id="clf"><input type="email" required data-tp="cl_in" placeholder="Email kamu" aria-label="Email"><button class="btn sm" type="submit" data-t="cl_btn">Gabung</button></form></div></div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px"><div class="sh rv"><span class="eyebrow">FAQ</span><h2 data-t="q_h">Pertanyaan yang sering muncul</h2></div><div id="faqs"></div></div></section>
 
@@ -325,7 +331,7 @@ footer{background:var(--ink);color:#e9d9df;padding:46px 0 26px;font-size:14px}.f
 <script>
 /* ============ KONFIGURASI — GANTI SESUAI TOKO ============ */
 const CFG={
-  orderEndpoint:'https://script.google.com/macros/s/AKfycbxxnqA1qtJ821cH67fiUs7I87mpYGvFd0G8noqlCNQS-9RzyUN5PHnBy1Rus1K4MqZ-/exec', // URL Web App Google Apps Script (lihat panduan). Kosongkan = tidak kirim otomatis
+  orderEndpoint:'https://script.google.com/macros/s/AKfycbwNh_XHY18GErhS1bD1KsB9DEe1wpOHo-Pe0fEwECVivhzvyUOAC8J2RbC8PzgFbzJV/exec', // URL Web App Google Apps Script (lihat panduan). Kosongkan = tidak kirim otomatis
 
   wa:'6285179867980',            // WhatsApp penerima pesanan & struk: 0851-7986-7980
   waShow:'0851-7986-7980',
@@ -376,7 +382,7 @@ const TX=[
 ['s3h','Panggang','Bake'],['s3p','Masuk oven, keluar harum dan keemasan.','In the oven, out fragrant and golden.'],['s4h','Kemas','Pack'],['s4p','Dikemas rapi, siap diambil atau diantar.','Neatly packed, ready for pickup or delivery.'],
 ['t_eye','Lacak pesanan','Track order'],['t_h','Pesananmu sampai mana?','Where is your order?'],['t_p','Masukkan kode pesanan dari struk.','Enter the order code from your receipt.'],['t_in','Contoh: LB-0612-123','e.g. LB-0612-123'],['t_btn','Cek status','Check status'],
 ['r_eye','Ulasan','Reviews'],['r_h','Kata mereka','What they say'],['r_smp','* Contoh tampilan ulasan — ganti dengan ulasan pelanggan asli sebelum dipublikasikan.','* Sample reviews for layout — replace with real customer reviews before going live.'],
-['cl_h','Gabung Lin Club','Join Lin Club'],['cl_p','Dapatkan kode LIN10 dan kabar menu baru langsung di inbox-mu.','Get the LIN10 code and new menu news straight to your inbox.'],['cl_in','Email kamu','Your email'],['cl_btn','Gabung','Join'],
+['cl_h','Gabung Lin Club','Join Lin Club'],['cl_p','Dapatkan kabar menu baru dan promo langsung di inbox-mu.','Get new menu updates and promos straight to your inbox.'],['cl_in','Email kamu','Your email'],['cl_btn','Gabung','Join'],
 ['q_h','Pertanyaan yang sering muncul','Frequently asked questions'],['k_eye','Kontak','Contact'],['k_h','Mampir, kami tunggu','Drop by, we’re waiting'],['k1h','Area antar','Delivery area'],['k1p','Dalam GPI gratis ongkir (min. 1 paket = 4 roti). Luar GPI tergantung jarak.','Inside GPI free delivery (min. 1 pack = 4 buns). Outside GPI depends on distance.'],['k2h','Jam buka','Opening hours'],['k2p','Buka setiap hari','Open every day'],
 ['ca_h','Keranjang','Your cart'],
 /* dinamis */
@@ -389,7 +395,7 @@ const TX=[
 ['empty','Keranjangmu masih kosong','Your cart is empty'],['empty2','Yuk racik paket rotimu 🥯','Let’s build your bun pack 🥯'],['rem','Hapus','Remove'],
 ['f_c','Data pemesan','Your details'],['f_ph','No. WhatsApp','WhatsApp no.'],['pickup','Ambil di toko','Pickup'],['delivery','Antar','Delivery'],['slot','Jam ambil / antar','Pickup / delivery time'],['addr','Alamat lengkap','Full address'],['zone','Zona antar','Delivery zone'],
 ['paym','Metode bayar','Payment method'],['cash','💵 Bayar di tempat','💵 Pay on the spot'],['qris','▦ QRIS','▦ QRIS'],['bank','🏦 Transfer Bank','🏦 Bank transfer'],['ewl','📱 E-wallet','📱 E-wallet'],['cnote','Catatan pesanan (opsional)','Order notes (optional)'],
-['promo_ph','Kode promo (coba LIN10)','Promo code (try LIN10)'],['apply','Pakai','Apply'],['promo_bad','Kode tidak valid.','Invalid code.'],
+['promo_ph','Kode promo','Promo code'],['apply','Pakai','Apply'],['promo_bad','Kode tidak valid.','Invalid code.'],
 ['sub','Subtotal','Subtotal'],['disc','Diskon','Discount'],['pack_save','Hemat paket','Pack saving'],['ship','Ongkir','Delivery fee'],['total','Total','Total'],['free','Gratis','Free'],
 ['ship_free','Gratis (dalam GPI)','Free (inside GPI)'],['ship_short','Gratis mulai 4 roti','Free from 4 buns'],['ship_dist','Tergantung jarak','Depends on distance'],
 ['ship_note','Ongkir (jika ada) dikonfirmasi penjual via WhatsApp dan dibayar terpisah.','Any delivery fee is confirmed by the seller via WhatsApp and paid separately.'],['ship_more','roti lagi untuk gratis ongkir dalam GPI','more buns for free delivery inside GPI'],
@@ -398,14 +404,14 @@ const TX=[
 ['v_name','Isi nama dan nomor WhatsApp dulu ya','Please fill in your name and WhatsApp number'],['v_addr','Isi alamat antar dulu ya','Please enter the delivery address'],['v_slot','Pilih jam ambil/antar','Choose a pickup/delivery time'],['v_empty','Keranjang masih kosong','Your cart is empty'],
 ['today','Hari ini','Today'],['tmr','Besok','Tomorrow'],
 ['pay_t','Pembayaran','Payment'],['pay_s1','Langkah 1','Step 1'],['pay_s2','Langkah 2','Step 2'],['pay_q1','Scan QRIS di bawah dengan e-wallet atau m-banking, lalu ketik nominal','Scan the QRIS below with any e-wallet or mobile banking app, then enter'],
-['pay_q2','Setelah membayar, tekan tombol di bawah.','After paying, tap the button below.'],['pay_done','Saya sudah bayar','I have paid'],['pay_copy','Salin nominal','Copy amount'],['pay_save','Simpan QRIS','Save QRIS'],['copied','Tersalin ✓','Copied ✓'],['pay_num','Nomor e-wallet','E-wallet number'],['pay_an','a.n.','under'],['pay_tf','Transfer tepat sebesar','Transfer exactly'],['pay_back','← Ubah pesanan','← Edit order'],['cp_no','Salin nomor','Copy number'],
+['pay_q2','Setelah transfer, lampirkan bukti di bawah lalu tekan tombol kirim.','After transferring, attach the proof below and tap send.'],['pay_done','Kirim pesanan + bukti','Send order + proof'],['pay_copy','Salin nominal','Copy amount'],['pay_save','Simpan QRIS','Save QRIS'],['copied','Tersalin ✓','Copied ✓'],['pay_num','Nomor e-wallet','E-wallet number'],['pay_an','a.n.','under'],['pay_tf','Transfer tepat sebesar','Transfer exactly'],['pay_back','← Ubah pesanan','← Edit order'],['cp_no','Salin nomor','Copy number'],
 ['pay_note','Pesanan dikonfirmasi manual oleh penjual setelah pembayaran dicek.','The seller confirms your order manually after checking the payment.'],
-['ok_h','Pesanan diterima!','Order received!'],['ok_p','Kode pesananmu','Your order code'],['ok_p2','Pesananmu sudah kami terima otomatis. Simpan kodenya untuk melacak.','Your order has been received automatically. Save the code to track it.'],['ok_wa','Kirim ke WhatsApp','Send via WhatsApp'],['ok_rc','Lihat struk','View receipt'],['ok_tk','Lacak pesanan','Track order'],
+['ok_h','Pesanan dicatat!','Order recorded!'],['ok_p','Pesananmu diproses setelah pembayaran dicek oleh penjual.','Your order is processed after the seller checks your payment.'],['ok_p2','Pesananmu sudah kami terima otomatis. Simpan kodenya untuk melacak.','Your order has been received automatically. Save the code to track it.'],['ok_wa','Kirim ke WhatsApp','Send via WhatsApp'],['ok_rc','Lihat struk','View receipt'],['ok_tk','Lacak pesanan','Track order'],
 ['rc_h','Struk pesanan','Order receipt'],['rc_no','No. Pesanan','Order no.'],['rc_cus','Pelanggan','Customer'],['rc_type','Tipe','Type'],['rc_pay','Pembayaran','Payment'],['rc_paid','LUNAS','PAID'],['rc_print','Cetak / simpan PDF','Print / save PDF'],['rc_thx','Terima kasih sudah memesan 🩷','Thank you for ordering 🩷'],
 ['st0','Menunggu pembayaran','Awaiting payment'],['st1','Dibayar','Paid'],['st2','Dipanggang','Baking'],['st3','Siap','Ready'],['st4','Selesai','Completed'],
 ['stm0','Pesanan menunggu pembayaran di tempat.','Your order is waiting for payment on the spot.'],['stm1','Pembayaran diterima — pesananmu masuk antrean panggang.','Payment received — your order is in the baking queue.'],['stm2','Pesananmu sedang dipanggang 🔥','Your order is in the oven 🔥'],['stm3','Pesananmu siap! Silakan diambil / sedang diantar.','Your order is ready! Come pick it up / it is on the way.'],['stm4','Pesanan selesai. Terima kasih! 🩷','Order completed. Thank you! 🩷'],
 ['t_nf','Kode tidak ditemukan di perangkat ini.','Code not found on this device.'],['t_recent','Pesanan terakhirmu:','Your recent orders:'],['t_dev','Catatan: status tersimpan di peramban ini. Untuk pelacakan lintas perangkat, hubungkan ke database.','Note: status is stored in this browser. For cross-device tracking, connect a database.'],
-['club_ok','Terima kasih! Pakai kode LIN10 di keranjang 🎉','Thanks! Use code LIN10 in your cart 🎉'],['code_cp','Kode diterapkan: ','Code applied: '],
+['club_ok','Terima kasih! Kami kabari menu baru di inbox-mu 🎉','Thanks! We will send you new menu updates 🎉'],['code_cp','Kode diterapkan: ','Code applied: '],
 ['ad_t','Panel admin','Admin panel'],['ad_pin','Masukkan PIN','Enter PIN'],['ad_bad','PIN salah','Wrong PIN'],['ad_stk','Stok & oven','Stock & oven'],['ad_ord','Pesanan','Orders'],['ad_reset','Reset stok hari ini','Reset today’s stock'],['ad_none','Belum ada pesanan.','No orders yet.'],['ad_note','Admin ini hanya berjalan di peramban ini (tanpa server). Untuk toko sungguhan, gunakan database + login.','This admin runs only in this browser (no server). For a real shop use a database + real login.'],
 ['ad_prod','Produk','Product'],['ad_s','Stok','Stock'],['ad_b','Matang','Ready'],['unp','menunggu bayar','awaiting payment']
 ];
@@ -455,6 +461,7 @@ let FIL={cat:'all',q:'',tag:'',sort:'pop',av:false};
 function loadStock(){let st=S.get('lb2_st');const td=dstr();if(!st||st.d!==td){st={d:td,s:{},b:{}};P.forEach(p=>{st.s[p.id]=p.s;st.b[p.id]=p.b});S.set('lb2_st',st)}P.forEach(p=>{if(st.s[p.id]==null){st.s[p.id]=p.s;st.b[p.id]=p.b}});return st}
 ST=loadStock();
 const stock=id=>Math.max(0,ST.s[id]|0);
+const loyalAvail=()=>Math.max(0,Math.floor(ORD.length/5)-((S.get('lb2_lused',0))|0));
 const inCart=id=>CART.filter(l=>l.id===id).reduce((a,l)=>a+l.q,0);
 const unit=l=>PM[l.id].p;
 const saveCart=()=>S.set('lb2_cart',CART);
@@ -532,7 +539,7 @@ function openCart(){buildShell();$('cart').classList.add('on');$('ov').classList
 function closeCart(){$('cart').classList.remove('on');$('ov').classList.remove('on');if(!$$('.mdw.on').length)document.body.style.overflow=''}
 $('cbtn').onclick=openCart;$('cx').onclick=closeCart;$('ov').onclick=closeCart;
 function calc(){let bun=0,other=0;CART.forEach(l=>{const p=PM[l.id];if(p.bun)bun+=l.q;else other+=p.p*l.q});
- const sub=bun*BUN_P+other,pack=bun*BUN_P-bunPrice(bun);let disc=0;if(VC==='LIN10')disc=Math.round((sub-pack)*.1);
+ const sub=bun*BUN_P+other,pack=bun*BUN_P-bunPrice(bun);let disc=0;if(VC==='LOYAL5'&&loyalAvail()>0)disc=Math.round((sub-pack)*.1);
  let sn='';if(FV.ty==='delivery'){if(FV.zone==0)sn=bun>=PACK_N?'free':'short';else sn='dist'}
  return{sub,pack,disc,tot:Math.max(0,sub-pack-disc),bun,sn}}
 function cartUI(){const n=CART.reduce((a,l)=>a+l.q,0),b=$('cb');b.textContent=n;b.classList.toggle('on',n>0);renderMix();
@@ -547,15 +554,15 @@ function cartUI(){const n=CART.reduce((a,l)=>a+l.q,0),b=$('cb');b.textContent=n;
 function buildShell(){const k=FV;
  $('cbody').innerHTML=`<div id="cl"></div><div class="fs">
  <h4>${t('f_c')}</h4><div class="two"><label class="l"><span>${t('f_name')}</span><input id="fn" value="${esc(k.n)}" autocomplete="name"></label><label class="l"><span>${t('f_ph')}</span><input id="fph" value="${esc(k.ph)}" type="tel" inputmode="tel" autocomplete="tel"></label></div>
- <div class="seg"><label><input type="radio" name="ty" value="pickup" ${k.ty==='pickup'?'checked':''}>🏪 ${t('pickup')}</label><label><input type="radio" name="ty" value="delivery" ${k.ty==='delivery'?'checked':''}>🛵 ${t('delivery')}</label></div>
- <label class="l"><span>${t('slot')}</span><select id="fslot"></select></label>
+ <div class="seg tyseg"><label class="tyo"><input type="radio" name="ty" value="pickup" ${k.ty==='pickup'?'checked':''}><b>🏪 ${LG==='en'?'Pick up myself':'Ambil sendiri'}</b><small>${LG==='en'?'Collect at the shop. No delivery fee.':'Ambil langsung di toko. Tanpa ongkir.'}</small></label><label class="tyo"><input type="radio" name="ty" value="delivery" ${k.ty==='delivery'?'checked':''}><b>🛵 ${LG==='en'?'Delivered to me':'Diantar ke alamat'}</b><small>${LG==='en'?'We deliver to your address. Fee depends on area.':'Kami antar ke alamatmu. Ongkir sesuai area.'}</small></label></div><p class="note" style="margin:6px 0 10px">${k.ty==='delivery'?(LG==='en'?'Fill in your address below. The seller confirms the fee via WhatsApp.':'Isi alamat di bawah. Ongkir dikonfirmasi penjual lewat WhatsApp.'):(LG==='en'?'We will prepare your order as soon as possible.':'Pesananmu kami siapkan secepat mungkin.')}</p>
+ 
  <div id="dl" style="display:${k.ty==='delivery'?'grid':'none'};gap:12px"><label class="l"><span>${t('zone')}</span><select id="fz">${CFG.zones.map(z=>`<option value="${z.id}" ${k.zone==z.id?'selected':''}>${L(z.l)}</option>`).join('')}</select></label><label class="l"><span>${t('addr')}</span><textarea id="fa" rows="2">${esc(k.addr)}</textarea></label></div>
  <h4>${t('paym')}</h4><div class="pmg" id="pmg"><label id="pcash"><input type="radio" name="pm" value="cash" ${k.pm==='cash'?'checked':''}>${k.ty==='delivery'?(LG==='en'?'💵 Cash on delivery':'💵 Bayar di tempat (COD)'):t('cash')}</label><label><input type="radio" name="pm" value="qris" ${k.pm==='qris'?'checked':''}>${t('qris')}</label><label><input type="radio" name="pm" value="bank" ${k.pm==='bank'?'checked':''}>${t('bank')}</label><label><input type="radio" name="pm" value="ew" ${k.pm==='ew'?'checked':''}>${t('ewl')}</label></div>
  <select class="s" id="fbank" style="display:none">${CFG.banks.map((b,i)=>`<option value="${i}" ${k.bank==i?'selected':''}>${b.n}</option>`).join('')}</select>
  <select class="s" id="few" style="display:none">${CFG.ewallets.map((b,i)=>`<option value="${i}" ${k.ew==i?'selected':''}>${b.n}</option>`).join('')}</select>
  <div id="fcashw" style="display:${k.pm==='cash'?'block':'none'}"><label class="l"><span>${LG==='en'?'Cash you will hand over (Rp)':'Uang yang akan kamu berikan (Rp)'}</span><input id="fcash" type="number" min="0" inputmode="numeric" value="${k.cash||''}" placeholder="${LG==='en'?'e.g. 20000':'contoh: 20000'}"></label><p class="note" id="fchg" style="margin-top:6px"></p></div><label class="l"><span>${t('cnote')}</span><input id="fnote" value="${esc(k.note)}"></label>
- <h4>Promo</h4><div class="pv"><input id="vi" placeholder="${t('promo_ph')}" value="${esc(VC)}" aria-label="Promo"><button class="btn o sm" id="va" type="button">${t('apply')}</button></div><p class="note" id="vmsg"></p></div>`}
-function setVC(c,silent){c=(c||'').trim().toUpperCase();if(!c){VC='';S.set('lb2_vc','');cartUI();return}if(c!=='LIN10'){$('vmsg')&&($('vmsg').textContent=t('promo_bad'));return}VC=c;S.set('lb2_vc',VC);if($('vi'))$('vi').value=c;cartUI();if(!silent)toast(t('code_cp')+c)}
+ <h4>Promo</h4><div class="pv"><input id="vi" placeholder="${t('promo_ph')}" value="${esc(VC)}" aria-label="Promo"><button class="btn o sm" id="va" type="button">${t('apply')}</button></div><p class="note" id="vmsg"></p>${loyalAvail()>0&&VC!=='LOYAL5'?`<button class="code" data-code="LOYAL5" style="margin-top:10px">🎁 ${LG==='en'?'Coupon LOYAL5 available: 10% off, tap to use':'Kupon LOYAL5 tersedia: diskon 10%, tekan untuk pakai'}</button>`:''}</div>`}
+function setVC(c,silent){c=(c||'').trim().toUpperCase();if(!c){VC='';S.set('lb2_vc','');cartUI();return}if(c==='LOYAL5'&&loyalAvail()<=0){$('vmsg')&&($('vmsg').textContent=LG==='en'?'Coupon not available yet. Order 5 times to unlock it.':'Kupon belum tersedia. Pesan 5 kali untuk membukanya.');return}if(c!=='LOYAL5'){$('vmsg')&&($('vmsg').textContent=t('promo_bad'));return}VC=c;S.set('lb2_vc',VC);if($('vi'))$('vi').value=c;cartUI();if(!silent)toast(t('code_cp')+c)}
 $('cart').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
  if(q){const l=CART[+q.dataset.q],d=+q.dataset.d;if(d>0&&inCart(l.id)>=stock(l.id)){toast(t('maxstk'));return}l.q+=d;if(l.q<=0)CART.splice(+q.dataset.q,1);saveCart();cartUI()}
  if(r){CART.splice(+r.dataset.rm,1);saveCart();cartUI()}
@@ -567,7 +574,7 @@ $('cart').addEventListener('change',e=>{const i=e.target;
  if(i.name==='pm'){FV.pm=i.value;$('fcashw').style.display=FV.pm==='cash'?'block':'none';}
  if(i.id==='fcash'){FV.cash=i.value;const u=+i.value||0,tot=calc().tot;$('fchg').textContent=u?(u>=tot?(LG==='en'?'Change: Rp ':'Kembalian: Rp ')+(u-tot).toLocaleString('id-ID'):(LG==='en'?'Still short: Rp ':'Masih kurang: Rp ')+(tot-u).toLocaleString('id-ID')):'';$('fchg').style.color=u&&u<tot?'var(--bad)':''}if(i.id==='fz')FV.zone=+i.value;if(i.id==='fbank')FV.bank=+i.value;if(i.id==='few')FV.ew=+i.value;if(i.id==='fslot')FV.slot=i.value;if(i.name==='ty'||i.id==='fz')cartUI()});
 $('cart').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='vi'){e.preventDefault();setVC(e.target.value)}});
-const slotLabel=iso=>{const x=new Date(iso),d=new Date();return (dstr(x)===dstr(d)?t('today'):dstr(x)===dstr(new Date(d.getTime()+864e5))?t('tmr'):x.toLocaleDateString(LG==='en'?'en-GB':'id-ID',{weekday:'long',day:'numeric',month:'short'}))+' · '+String(x.getHours()).padStart(2,'0')+'.'+String(x.getMinutes()).padStart(2,'0')};
+const slotLabel=iso=>{if(!iso)return LG==='en'?'As soon as possible':'Secepat mungkin';const x=new Date(iso),d=new Date();return (dstr(x)===dstr(d)?t('today'):dstr(x)===dstr(new Date(d.getTime()+864e5))?t('tmr'):x.toLocaleDateString(LG==='en'?'en-GB':'id-ID',{weekday:'long',day:'numeric',month:'short'}))+' · '+String(x.getHours()).padStart(2,'0')+'.'+String(x.getMinutes()).padStart(2,'0')};
 function genSlots(){const sel=$('fslot');if(!sel)return;const out=[],ms=30*60000;let x=new Date(Math.ceil((Date.now()+ms)/ms)*ms);
  for(let i=0;out.length<16&&i<220;i++){const h=x.getHours()+x.getMinutes()/60;if(h>=CFG.open&&h<=CFG.close-.5)out.push(new Date(x));x=new Date(x.getTime()+ms)}
  sel.innerHTML=out.map(x=>`<option value="${x.toISOString()}">${slotLabel(x.toISOString())}</option>`).join('');
@@ -578,7 +585,7 @@ let PEND=null;
 function checkout(){if(!CART.length)return toast(t('v_empty'));
  if(!FV.n.trim()||FV.ph.replace(/\D/g,'').length<8)return toast(t('v_name'));
  if(FV.ty==='delivery'&&!FV.addr.trim())return toast(t('v_addr'));
- if(!FV.slot)return toast(t('v_slot'));
+ 
  for(const id of new Set(CART.map(l=>l.id)))if(inCart(id)>stock(id)){toast(L(PM[id].n)+': '+t('maxstk'));return}
  PEND={c:calc(),fv:{...FV},vc:VC};
  if(FV.pm==='cash'){const u=+FV.cash||0;if(u<calc().tot)return toast(L(['Isi uang yang akan kamu berikan, minimal sebesar total','Enter the cash you will hand over, at least the total']));return createOrder(0)}
@@ -588,25 +595,56 @@ function payBody(){const f=PEND.fv,c=PEND.c;let b='';
  else if(f.pm==='bank'){const k=CFG.banks[f.bank];b=`<p class="note"><b>${t('pay_s1')}</b> · ${t('pay_tf')} <b>${rp(c.tot)}</b></p><div class="acc"><small>${k.n} · ${t('pay_an')} ${esc(k.an)}</small><b>${esc(k.no)}</b><button class="btn o sm" data-cp="${k.no}">${t('cp_no')}</button></div><button class="btn o sm" data-cp="${c.tot}" style="width:100%">${t('pay_copy')}</button>`}
  else{const k=CFG.ewallets[f.ew];b=`<p class="note"><b>${t('pay_s1')}</b> · ${t('pay_tf')} <b>${rp(c.tot)}</b></p><div class="acc"><small>${k.n} · ${t('pay_num')}</small><b>${esc(k.no)}</b><button class="btn o sm" data-cp="${k.no.replace(/\D/g,'')}">${t('cp_no')}</button></div><button class="btn o sm" data-cp="${c.tot}" style="width:100%">${t('pay_copy')}</button>`}
  return b+(f.ty==='delivery'?`<p class="note" style="margin-top:10px">${t('ship_note')}</p>`:'')}
-function payUI(){const c=PEND.c;$('paym').innerHTML=`<button class="mx" data-close aria-label="x">✕</button><div class="paym"><span class="eyebrow">${t('pay_t')}</span><div class="amt">${rp(c.tot)}</div>${payBody()}<p class="note" style="margin-top:14px"><b>${t('pay_s2')}</b> · ${t('pay_q2')}</p><button class="btn" id="pd" style="width:100%;margin-top:8px">${t('pay_done')}</button><button class="rm" id="pb" style="margin:10px auto 0">${t('pay_back')}</button><p class="note" style="margin-top:12px;text-align:center">${t('pay_note')}</p></div>`;openM('payw')}
+function payUI(){const c=PEND.c;$('paym').innerHTML=`<button class="mx" data-close aria-label="x">✕</button><div class="paym"><span class="eyebrow">${t('pay_t')}</span><div class="amt">${rp(c.tot)}</div>${payBody()}<label class="l" style="margin-top:14px"><span>${L(['Bukti transfer (screenshot)','Transfer proof (screenshot)'])}</span><input type="file" id="pbukti" accept="image/*"></label><p class="note" id="pbst" style="margin-top:6px">${L(['Belum ada bukti dilampirkan','No proof attached yet'])}</p><p class="note" style="margin-top:14px"><b>${t('pay_s2')}</b> · ${t('pay_q2')}</p><button class="btn" id="pd" style="width:100%;margin-top:8px">${t('pay_done')}</button><button class="rm" id="pb" style="margin:10px auto 0">${t('pay_back')}</button><p class="note" style="margin-top:12px;text-align:center">${t('pay_note')}</p></div>`;openM('payw')}
 $('paym').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');
  if(cp){const v=cp.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('copied')),()=>toast(v))}
- if(e.target.id==='pd')createOrder(1);
+ if(e.target.id==='pd'){if(!PROOF)return toast(L(['Lampirkan bukti transfer dulu ya','Please attach the transfer proof first']));createOrder(1)}
  if(e.target.id==='pb')closeM('payw');
  const w=e.target.closest('[data-wa]');if(w)window.open(w.dataset.wa,'_blank');
  if(e.target.closest('[data-rcp]'))showReceipt(e.target.closest('[data-rcp]').dataset.rcp);
  if(e.target.closest('[data-trk]')){const c=e.target.closest('[data-trk]').dataset.trk;closeM('payw');closeCart();$('tkc').value=c;showTrack(c);$('lacak').scrollIntoView()}});
 function genCode(){const d=new Date();let c;do{c='LB-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(Math.floor(100+Math.random()*900))}while(ORD.some(o=>o.code===c));return c}
-async function sendOrder(o){
+async function postOrder(o,bk){
+ const data={kode:o.code,waktu:new Date(o.ts).toLocaleString('id-ID'),nama:o.n,whatsapp:o.ph,tipe:o.ty==='delivery'?'Antar':'Ambil di toko',zona:o.ty==='delivery'?L(CFG.zones[o.zone|0].l):'',alamat:o.addr,jam:slotLabel(o.slot),bayar:payName(o),catatan:o.note,kode_promo:o.vc||'',total:o.tot,bukti:bk||null,status_bayar:o.pm==='cash'?'Bayar di tempat, dikonfirmasi saat diantar/diambil':'BELUM DIKONFIRMASI - cek mutasi QRIS/transfer sebelum diproses',uang_bayar:o.pm==='cash'?o.uang:'',kembalian:o.pm==='cash'?Math.max(0,o.uang-o.tot):'',
+  items:o.lines.map(l=>{const p=PM[l.id];return{id:l.id,nama:p?p.n[0]:l.id,qty:l.q,catatan:l.nt||''}})};
+ try{const r=await fetch(CFG.orderEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});return await r.json()}
+ catch(err){return {ok:false,error:'network'}}
+}
+async function sendOrder(o,bk){
  if(!CFG.orderEndpoint)return false;
- const data={kode:o.code,waktu:new Date(o.ts).toLocaleString('id-ID'),nama:o.n,whatsapp:o.ph,tipe:o.ty==='delivery'?'Antar':'Ambil di toko',zona:o.ty==='delivery'?L(CFG.zones[o.zone|0].l):'',alamat:o.addr,jam:slotLabel(o.slot),bayar:payName(o),catatan:o.note,kode_promo:o.vc||'',total:o.tot,uang_bayar:o.pm==='cash'?o.uang:'',kembalian:o.pm==='cash'?Math.max(0,o.uang-o.tot):'',
-  items:o.lines.map(l=>{const p=PM[l.id];return{nama:p?p.n[0]:l.id,qty:l.q,catatan:l.nt||''}})};
- try{await fetch(CFG.orderEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});o.sent=true;S.set('lb2_orders',ORD);return true}catch(e){return false}}
+ const r=await postOrder(o,bk);
+ if(r.error==='network')return false;
+ o.sent=true;S.set('lb2_orders',ORD);return !!r.ok;
+}
+async function fetchStok(){
+ if(!CFG.orderEndpoint)return;
+ try{const r=await fetch(CFG.orderEndpoint+'?aksi=stok');const j=await r.json();
+  if(j&&j.stok){Object.keys(j.stok).forEach(k=>{ST.s[k]=+j.stok[k]|0});S.set('lb2_st',ST);renderMenu();cartUI()}
+ }catch(err){}
+}
+
 function createOrder(stage){const {c,fv,vc}=PEND,o={code:genCode(),ts:Date.now(),uang:+fv.cash||0,n:fv.n.trim(),ph:fv.ph.trim(),ty:fv.ty,addr:fv.addr.trim(),zone:fv.zone,slot:fv.slot,pm:fv.pm,bank:fv.bank,ew:fv.ew,note:fv.note.trim(),vc,
   lines:CART.map(l=>({id:l.id,q:l.q,u:unit(l),nt:l.nt||''})),sub:c.sub,pack:c.pack,disc:c.disc,sn:c.sn,bun:c.bun,tot:c.tot,stage};
+ const BK=(o.pm!=='cash'&&PROOF)?PROOF:null;PROOF=null;
+ if(CFG.orderEndpoint){placeOrder(o,BK,vc);return}
+ commitOrder(o,BK,vc,false)}
+async function placeOrder(o,BK,vc){
+ toast(LG==='en'?'Processing your order…':'Memproses pesananmu…');
+ const r=await postOrder(o,BK);
+ if(r.ok){commitOrder(o,BK,vc,true);return}
+ if(r.error==='stok'){const it=PM[r.id];toast((LG==='en'?'Sorry, not enough stock: ':'Maaf, stok tidak cukup: ')+(it?L(it.n):''));await fetchStok();return}
+ commitOrder(o,BK,vc,false);
+}
+function commitOrder(o,BK,vc,serverDone){
  CART.forEach(l=>{ST.s[l.id]=Math.max(0,stock(l.id)-l.q)});S.set('lb2_st',ST);
- o.sent=false;ORD.unshift(o);S.set('lb2_orders',ORD);sendOrder(o);CART=[];saveCart();VC='';S.set('lb2_vc','');
- renderMenu();renderOven();cartUI();closeCart();showDone(o)}
+ if(vc==='LOYAL5')S.set('lb2_lused',((S.get('lb2_lused',0))|0)+1);
+ o.sent=serverDone||!CFG.orderEndpoint;
+ ORD.unshift(o);S.set('lb2_orders',ORD);
+ if(CFG.orderEndpoint&&!serverDone)sendOrder(o,BK);
+ CART=[];saveCart();VC='';S.set('lb2_vc','');
+ renderMenu();renderOven();cartUI();closeCart();showDone(o);
+ if(CFG.orderEndpoint)fetchStok();
+}
 const payName=o=>o.pm==='cash'?(o.ty==='delivery'?(LG==='en'?'Cash on delivery':'Bayar di tempat'):t('cash').replace(/^\S+\s/,'')):o.pm==='qris'?'QRIS':o.pm==='bank'?CFG.banks[o.bank].n:CFG.ewallets[o.ew].n;
 const shipTxt=o=>o.ty!=='delivery'?'':(o.sn==='free'?t('ship_free'):o.sn==='short'?t('ship_dist')+' ('+t('ship_short')+')':t('ship_dist')+' — '+(LG==='en'?'confirmed via WhatsApp':'dikonfirmasi via WA'));
 function waMsg(o){const ln='━━━━━━━━━━━━━━',N=LG==='en'?1:0,M=['🥯 *'+(LG==='en'?'NEW ORDER':'PESANAN BARU')+' — Lin Bakery*','🧾 '+t('rc_no')+': *'+o.code+'*','','👤 *'+t('rc_cus')+'*',t('f_name')+': '+o.n,'WA: '+o.ph,(o.ty==='delivery'?'🛵 '+t('delivery')+' · '+L(CFG.zones[o.zone|0].l)+'\n📍 '+o.addr:'🏪 '+t('pickup'))+'\n🕒 '+slotLabel(o.slot),t('rc_pay')+': '+payName(o)+' — '+(o.stage>=1?'✅ '+(LG==='en'?'customer says paid':'pembeli menyatakan sudah bayar'):'⏳ '+t('unp')),'',ln,'🛒 *'+(LG==='en'?'Items':'Detail pesanan')+'*'];
@@ -615,7 +653,7 @@ function waMsg(o){const ln='━━━━━━━━━━━━━━',N=LG==='
  M.push(ln,t('sub')+': '+rp(o.sub));if(o.pack)M.push(t('pack_save')+': -'+rp(o.pack));if(o.disc)M.push(t('disc')+' ('+o.vc+'): -'+rp(o.disc));if(o.ty==='delivery')M.push(t('ship')+': '+shipTxt(o));M.push('*'+t('total').toUpperCase()+': '+rp(o.tot)+'*');if(o.note)M.push('','📝 '+o.note);
  M.push('',LG==='en'?'Please confirm. Thank you! 🩷':'Mohon konfirmasi ya. Terima kasih! 🩷');return M.join('\n')}
 const waUrl=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
-function showDone(o){$('paym').innerHTML=`<button class="mx" data-close aria-label="x">✕</button><div class="ok2"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h3 style="font-size:28px">${t('ok_h')}</h3><p class="note">${t('ok_p')}</p><div class="vc">${o.code}</div><p class="note" style="margin-bottom:18px">${t('ok_p2')}</p><div class="stk"><button class="btn" data-rcp="${o.code}">🧾 ${t('ok_rc')}</button><button class="btn o" data-trk="${o.code}">📍 ${t('ok_tk')}</button></div></div>`;openM('payw');confetti();renderRecent()}
+function showDone(o){$('paym').innerHTML=`<button class="mx" data-close aria-label="x">✕</button><div class="ok2"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h3 style="font-size:28px">${t('ok_h')}</h3><p class="note">${t('ok_p')}</p><div class="vc">${o.code}</div><p class="note" style="margin-bottom:18px">${t('ok_p2')}</p>${ORD.length%5===0?`<p class="note" style="margin:0 0 16px;color:var(--rose);font-weight:700">🎁 ${LG==='en'?'Congrats! You earned code LOYAL5: 10% off your next order.':'Selamat! Kamu dapat kupon LOYAL5, diskon 10% untuk pesanan berikutnya.'}</p>`:''}<div class="stk"><button class="btn" data-rcp="${o.code}">🧾 ${t('ok_rc')}</button><button class="btn o" data-trk="${o.code}">📍 ${t('ok_tk')}</button></div></div>`;openM('payw');confetti();renderRecent()}
 
 /* ============ STRUK ============ */
 function showReceipt(code){const o=ORD.find(x=>x.code===code);if(!o)return;const N=LG==='en'?1:0,paid=o.stage>=1;
@@ -625,8 +663,18 @@ $('rcm').addEventListener('click',e=>{const w=e.target.closest('[data-wa]');if(w
 
 /* ============ LACAK PESANAN ============ */
 const STG=['💳','🔥','🎁','✅'];
-function showTrack(code){code=(code||'').trim().toUpperCase();const box=$('tkr');if(!code){box.innerHTML='';return}
- const o=ORD.find(x=>x.code===code);if(!o){box.innerHTML=`<p class="msg">⚠️ ${t('t_nf')}</p><p class="note" style="margin-top:8px">${t('t_dev')}</p>`;return}
+
+const ST_LIST=['Menunggu pembayaran','Dibayar','Dipanggang','Siap','Selesai'];
+async function remoteTrack(code){const box=$('tkr');box.innerHTML=`<p class="note" style="text-align:center">…</p>`;
+ try{const r=await fetch(CFG.orderEndpoint+'?kode='+encodeURIComponent(code));const j=await r.json();const s=ST_LIST.indexOf(j.status)+1;
+  if(!j.status||s<1)return false;
+  box.innerHTML=`<div class="tkh"><div><small class="note">${t('rc_no')}</small><br><b>${esc(code)}</b></div></div>
+  <div class="stp"><div class="fill" id="fill"></div>${STG.map((e,i)=>`<div class="sp1 ${s>i+1?'done':''} ${s===i+1?'cur':''}"><i>${s>i+1?'✓':e}</i>${t('st'+(i+1))}</div>`).join('')}</div>
+  <p class="msg" style="text-align:center;color:var(--ink);font-weight:600">${t('stm'+(s-1))}</p>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('fill');if(f)f.style.width=Math.max(0,(Math.min(s,4)-1))/3*75+'%'}));return true
+ }catch(e){return false}}
+async function showTrack(code){code=(code||'').trim().toUpperCase();const box=$('tkr');if(!code){box.innerHTML='';return}
+ const o=ORD.find(x=>x.code===code);if(CFG.orderEndpoint&&await remoteTrack(code))return;if(!o){box.innerHTML=`<p class="msg">⚠️ ${t('t_nf')}</p><p class="note" style="margin-top:8px">${t('t_dev')}</p>`;return}
  const s=o.stage;box.innerHTML=`<div class="tkh"><div><small class="note">${t('rc_no')}</small><br><b>${o.code}</b></div><div class="note">${slotLabel(o.slot)} · ${o.ty==='delivery'?'🛵 '+t('delivery'):'🏪 '+t('pickup')}</div><button class="btn o sm" data-rc="${o.code}">🧾 ${t('ok_rc')}</button></div>
  <div class="stp"><div class="fill" id="fill"></div>${STG.map((e,i)=>`<div class="sp1 ${s>i+1?'done':''} ${s===i+1?'cur':''}"><i>${s>i+1?'✓':e}</i>${t('st'+(i+1))}</div>`).join('')}</div>
  <p class="msg" style="text-align:center;color:var(--ink);font-weight:600">${t('stm'+s)}</p><p class="note" style="text-align:center;margin-top:10px">${t('t_dev')}</p>`;
@@ -689,6 +737,25 @@ const hv=$('hv');if(hv&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#lk a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['menu','mix','preorder','lacak','faq','kontak'].forEach(i=>spy.observe($(i)));
 
 /* ============ EVENT UMUM ============ */
+let PROOF=null;
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='pbukti')return;
+ const f=e.target.files[0];PROOF=null;
+ if(!f){$('pbst').textContent=L(['Belum ada bukti dilampirkan','No proof attached yet']);return}
+ const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)}).catch(()=>null);
+ if(!url){toast(L(['Foto tidak bisa dibaca, coba gambar lain','Could not read the image, try another one']));return}
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const sc=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  PROOF={name:'bukti-transfer.jpg',mime:'image/jpeg',data:c.toDataURL('image/jpeg',.8).split(',')[1]};
+ }catch(err){
+  if(f.size>8*1024*1024){toast(L(['Ukuran foto terlalu besar, pilih foto lain','Photo is too large, pick another one']));return}
+  PROOF={name:f.name||'bukti-transfer.jpg',mime:f.type||'image/jpeg',data:url.split(',')[1]};
+ }
+ $('pbst').textContent=L(['✓ Bukti siap dikirim bersama pesanan','✓ Proof ready to send with your order']);
+});
 document.addEventListener('click',e=>{
  const ad=e.target.closest('[data-add]');if(ad){e.stopPropagation();addLine(ad.dataset.add,1,'',ad);return}
  const cd=e.target.closest('.card[data-id]');if(cd)openProduct(cd.dataset.id);
@@ -697,7 +764,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-id]')){e.preventDefault();openProduct(e.target.dataset.id)}});
 $('q').addEventListener('input',e=>{FIL.q=e.target.value.trim();renderMenu()});$('tagf').onchange=e=>{FIL.tag=e.target.value;renderMenu()};$('srt').onchange=e=>{FIL.sort=e.target.value;renderMenu()};$('av').onchange=e=>{FIL.av=e.target.checked;renderMenu()};
 $('bg').onclick=()=>$('lk').classList.toggle('mo');$('lk').addEventListener('click',()=>$('lk').classList.remove('mo'));
-$('clf').addEventListener('submit',e=>{e.preventDefault();toast(t('club_ok'));setVC('LIN10',true);e.target.reset()});
+$('clf').addEventListener('submit',e=>{e.preventDefault();toast(t('club_ok'));e.target.reset()});
 const tm=new Date(Date.now()+864e5);$('pdate').min=dstr(tm);$('pdate').value=dstr(tm);
 $('yr').textContent=new Date().getFullYear();
 
@@ -715,6 +782,18 @@ addEventListener('load',()=>setTimeout(()=>$('pre').classList.add('off'),350));s
 
 
 function renderOven(){const en=LG==='en';$('ovt').innerHTML=`<b>${en?'Open every day':'Buka setiap hari'}</b> · ${en?'order anytime':'pesan kapan saja'}`}
+if(CFG.orderEndpoint){fetchStok();setInterval(fetchStok,60000)}
+setTimeout(()=>ORD.filter(o=>o.sent===false).forEach(o=>sendOrder(o)),2500);
+/* efek tekan interaktif: riak cahaya + getar ringan di HP */
+document.addEventListener('pointerdown',e=>{
+ const t=e.target.closest('.btn,.add,.ib,.code,.card,.chip,.qt button');
+ if(!t||t.disabled)return;
+ const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+ s.className='rip';
+ s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+ t.appendChild(s);setTimeout(()=>s.remove(),650);
+ if(navigator.vibrate&&t.matches('.add,.qt button'))navigator.vibrate(8);
+});
 </script>
 </body>
 </html>
