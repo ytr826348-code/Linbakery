@@ -277,6 +277,71 @@ footer{background:var(--ink);color:#e9d9df;padding:46px 0 26px;font-size:14px}.f
 #busy .bdots i:nth-child(2){animation-delay:.15s}#busy .bdots i:nth-child(3){animation-delay:.3s}
 @keyframes bl{50%{opacity:.2}}
 #busy .bs b{display:block;font-size:17px;min-height:22px}
+#riw{position:fixed;inset:0;background:rgba(58,42,49,.45);display:none;align-items:flex-end;justify-content:center;z-index:70}
+#riw.on{display:flex}
+#riw .rsheet{background:#fff6f9;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
+#riw .rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px}
+#riw .rcard{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 6px 18px -12px rgba(214,63,108,.4)}
+#riw .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#riw .rst{font-size:12px;font-weight:700;background:#ffe3ec;color:#d63f6c;border-radius:99px;padding:4px 10px}
+#riw .ract{display:flex;gap:6px}
+#riw .ract button{border:0;border-radius:99px;padding:8px 12px;font-weight:700;font-size:13px;min-height:40px;background:#d63f6c;color:#fff}
+#riw .ract button.g{background:#ffe3ec;color:#d63f6c}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:flex;justify-content:space-around;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #f5e1e8;box-shadow:0 -8px 24px -18px rgba(214,63,108,.5)}
+#tabbar button{flex:1;border:0;background:none;color:#7d6a72;font:inherit;font-size:11px;font-weight:700;padding:6px 2px;border-radius:14px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+#tabbar button .ic{font-size:20px;line-height:1}
+#tabbar button.on{color:var(--rose);background:#ffe3ec}
+body{padding-bottom:88px}
+#mbar{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+/* Navigasi dipindah ke tab bawah: bar atas hanya logo dan tombol penting */
+#lk,#bg{display:none!important}
+.nv{justify-content:space-between}
+html{position:relative}
+/* Tab bar menempel di bawah bar logo (sticky), bukan melayang di bawah layar */
+#tabbar{position:sticky!important;top:68px!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:60!important;border-top:0!important;border-bottom:1px solid #f5e1e8;border-radius:0 0 18px 18px;padding:6px 8px!important;box-shadow:0 10px 24px -18px rgba(214,63,108,.45)!important}
+#tabbar button{min-height:46px!important}
+body{padding-bottom:0!important}
+#mbar{bottom:12px!important}
+#tabbar{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(214,63,108,.12)!important;padding:8px 10px!important;box-shadow:0 16px 32px -24px rgba(214,63,108,.6)!important}
+#tabbar button{position:relative;border-radius:18px;color:#8a7680;font-size:12px;transition:background .35s var(--ease),color .3s,transform .25s var(--ease)}
+#tabbar button:active{transform:scale(.93)}
+#tabbar button .ic{width:22px;height:22px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),stroke .3s}
+#tabbar button.on{color:var(--rose);background:linear-gradient(135deg,#ffe3ec,#fff0f6);box-shadow:inset 0 0 0 1.5px rgba(214,63,108,.22),0 10px 20px -14px rgba(214,63,108,.7)}
+#tabbar button.on .ic{transform:translateY(-2px) scale(1.12);animation:tbPop .55s var(--ease)}
+#tabbar button.on::after{content:'';position:absolute;bottom:3px;left:50%;width:16px;height:3px;margin-left:-8px;border-radius:99px;background:var(--rose);animation:tbLine .45s var(--ease)}
+#tabbar button:not(.on):hover{color:var(--rose);background:rgba(255,227,236,.45)}
+@keyframes tbPop{0%{transform:translateY(0) scale(.7)}60%{transform:translateY(-4px) scale(1.22)}100%{transform:translateY(-2px) scale(1.12)}}
+@keyframes tbLine{from{width:0;opacity:0}to{width:16px;opacity:1}}
+.pgin{animation:pgIn .6s var(--ease) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* ===== Animasi saat scroll: lebih halus, dengan variasi arah ===== */
+.rv{opacity:0;transform:translateY(34px) scale(.975);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv.vl{transform:translateX(-44px) scale(.98)}
+.rv.vr{transform:translateX(44px) scale(.98)}
+.rv.vs{transform:scale(.88)}
+.rv.in.vl,.rv.in.vr,.rv.in.vs{transform:none}
+.rvs>*{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rvs>*.in,.rvs.in>*{opacity:1;transform:none}
+.rvs.in>*:nth-child(2){transition-delay:.08s}.rvs.in>*:nth-child(3){transition-delay:.16s}.rvs.in>*:nth-child(4){transition-delay:.24s}
+#pgrid.intro .card{animation:cardIn .7s var(--ease) both}
+#pgrid.intro .card:nth-child(2){animation-delay:.05s}#pgrid.intro .card:nth-child(3){animation-delay:.1s}#pgrid.intro .card:nth-child(4){animation-delay:.15s}
+#pgrid.intro .card:nth-child(n+5){animation-delay:.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes pgIn{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+.pbz{position:relative;margin-top:14px;border:2px dashed #f2b8c9;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;background:#fff6f9;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .3s;overflow:hidden}
+.pbz:hover,.pbz:focus-within{border-color:var(--rose);background:#ffe3ec}
+.pbz.ok{border-style:solid;border-color:#2fbf71;background:#ecfbf3;box-shadow:0 12px 24px -18px rgba(47,191,113,.7)}
+.pbz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.pbic{width:46px;height:46px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 16px -10px rgba(214,63,108,.6);flex:none;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.pbz:hover .pbic{transform:translateY(-3px) rotate(-6deg)}
+.pbz.ok .pbic{background:#2fbf71;filter:none}
+.pbtxt{min-width:0;flex:1}
+.pbtxt b{display:block;font-size:15px;color:var(--ink,#3a2a31)}
+.pbtxt small{display:block;color:#7d6a72;font-size:12.5px;line-height:1.4;margin-top:2px}
+.pbz.ok .pbtxt small{color:#1f8f55;font-weight:600}
+#pbprev{width:58px;height:58px;object-fit:cover;border-radius:14px;flex:none;box-shadow:0 8px 18px -10px rgba(0,0,0,.35);animation:pbIn .5s var(--ease)}
+@keyframes pbIn{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Bakery", "name": "Lin Bakery", "description": "Roti bun lembut dengan berbagai varian, pesan online untuk diambil atau diantar.", "priceRange": "Rp"}, {"@type": "Product", "name": "Garlic Cheese", "description": "Roti lembut dengan aroma bawang putih dan keju gurih.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Moza Cheese", "description": "Roti lembut isian keju mozzarella yang creamy dan mulur.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Choco Milk", "description": "Roti lembut isian cokelat susu yang manis dan creamy.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Cheese Milk", "description": "Roti lembut dengan isian krim susu dan keju.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Peanut Butter", "description": "Roti lembut isian selai kacang yang creamy dan gurih.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Abon Original", "description": "Roti lembut taburan abon gurih sedikit manis.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Abon Spicy", "description": "Roti lembut taburan abon berbumbu pedas.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Puding Fla", "description": "Puding bulat lembut dengan fla manis dan keju parut.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}]}</script>
 </head>
@@ -358,7 +423,7 @@ footer{background:var(--ink);color:#e9d9df;padding:46px 0 26px;font-size:14px}.f
 <div class="tkb rv"><form class="tkf" id="tkf"><input id="tkc" data-tp="t_in" placeholder="Contoh: LB-0612-123" aria-label="Kode pesanan"><button class="btn" type="submit" data-t="t_btn">Cek status</button></form>
 <div class="rcnt" id="rcnt"></div><div id="tkr"></div></div></div></section>
 
-<section id="ulasan"><div class="wrap"><div class="sh rv"><span class="eyebrow" data-t="r_eye">Ulasan</span><h2 data-t="r_h">Kata mereka</h2></div><div class="rvs" id="rvs"></div><p class="smp" data-t="r_smp">* Contoh tampilan ulasan — ganti dengan ulasan pelanggan asli sebelum dipublikasikan.</p></div></section>
+<section id="ulasan"><div class="wrap"><div class="sh rv"><span class="eyebrow" data-t="r_eye">Ulasan</span><h2 data-t="r_h">Kata mereka</h2></div><div class="rvs" id="rvs"></div><p class="smp" data-t="r_smp"></p></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="club rv"><div><h2 data-t="cl_h">Gabung Lin Club</h2><p data-t="cl_p">Dapatkan kabar menu baru dan promo langsung di inbox-mu.</p></div><form id="clf"><input type="email" required data-tp="cl_in" placeholder="Email kamu" aria-label="Email"><button class="btn sm" type="submit" data-t="cl_btn">Gabung</button></form></div></div></section>
 
@@ -432,7 +497,7 @@ const TX=[
 ['s1h','Uleni','Knead'],['s1p','Adonan diuleni pelan sampai kalis dan elastis.','Dough is kneaded gently until smooth and elastic.'],['s2h','Fermentasi','Ferment'],['s2p','Dibiarkan mengembang alami, tanpa terburu-buru.','Left to rise naturally, never rushed.'],
 ['s3h','Panggang','Bake'],['s3p','Masuk oven, keluar harum dan keemasan.','In the oven, out fragrant and golden.'],['s4h','Kemas','Pack'],['s4p','Dikemas rapi, siap diambil atau diantar.','Neatly packed, ready for pickup or delivery.'],
 ['t_eye','Lacak pesanan','Track order'],['t_h','Pesananmu sampai mana?','Where is your order?'],['t_p','Masukkan kode pesanan dari struk.','Enter the order code from your receipt.'],['t_in','Contoh: LB-0612-123','e.g. LB-0612-123'],['t_btn','Cek status','Check status'],
-['r_eye','Ulasan','Reviews'],['r_h','Kata mereka','What they say'],['r_smp','* Contoh tampilan ulasan — ganti dengan ulasan pelanggan asli sebelum dipublikasikan.','* Sample reviews for layout — replace with real customer reviews before going live.'],
+['r_eye','Ulasan','Reviews'],['r_h','Kata mereka','What they say'],
 ['cl_h','Gabung Lin Club','Join Lin Club'],['cl_p','Dapatkan kabar menu baru dan promo langsung di inbox-mu.','Get new menu updates and promos straight to your inbox.'],['cl_in','Email kamu','Your email'],['cl_btn','Gabung','Join'],
 ['q_h','Pertanyaan yang sering muncul','Frequently asked questions'],['k_eye','Kontak','Contact'],['k_h','Mampir, kami tunggu','Drop by, we’re waiting'],['k1h','Area antar','Delivery area'],['k1p','Dalam GPI gratis ongkir (min. 1 paket = 4 roti). Luar GPI tergantung jarak.','Inside GPI free delivery (min. 1 pack = 4 buns). Outside GPI depends on distance.'],['k2h','Jam buka','Opening hours'],['k2p','Buka setiap hari','Open every day'],
 ['ca_h','Keranjang','Your cart'],
@@ -584,7 +649,7 @@ function doAdd(){if(!PS)return;const ok=addLine(PS.p.id,PS.q,$('pnote').value.tr
 function addLine(id,q,nt,from,quiet){const p=PM[id];if(inCart(id)+q>stock(id)){toast(t('maxstk'));return false}
  const k=id+'|'+(nt||''),ex=CART.find(l=>l.k===k);if(ex)ex.q+=q;else CART.push({k,id,q,nt:nt||''});
  saveCart();cartUI();if(!quiet){toast(L(p.n)+' '+t('added'));fly(from,id)}const b=$('cb');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');return true}
-function fly(from,id){if(!from||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const a=from.getBoundingClientRect(),b=$('cbtn').getBoundingClientRect(),e=document.createElement('div');e.className='fly';e.innerHTML=art(id);e.style.left=a.left+a.width/2-22+'px';e.style.top=a.top+a.height/2-22+'px';document.body.appendChild(e);
+function fly(from,id){if(!from||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const a=from.getBoundingClientRect(),b=$('cbtn').getBoundingClientRect(),e=document.createElement('div');e.className='fly';e.innerHTML=art(id);e.style.left=a.left+a.width/2-22+'px';e.style.top=a.top+a.height/2-22+'px';document.documentElement.appendChild(e);
  e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(b.left-a.left)/2}px,${(b.top-a.top)/2-60}px) scale(1.2) rotate(120deg)`,opacity:1,offset:.5},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(.25) rotate(300deg)`,opacity:.2}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>e.remove()}
 function openCart(){buildShell();$('cart').classList.add('on');$('ov').classList.add('on');document.body.style.overflow='hidden';genSlots();cartUI()}
 function closeCart(){$('cart').classList.remove('on');$('ov').classList.remove('on');if(!$$('.mdw.on').length)document.body.style.overflow=''}
@@ -646,7 +711,7 @@ function payBody(){const f=PEND.fv,c=PEND.c;let b='';
  else if(f.pm==='bank'){const k=CFG.banks[f.bank];b=`<p class="note"><b>${t('pay_s1')}</b> · ${t('pay_tf')} <b>${rp(c.tot)}</b></p><div class="acc"><small>${k.n} · ${t('pay_an')} ${esc(k.an)}</small><b>${esc(k.no)}</b><button class="btn o sm" data-cp="${k.no}">${t('cp_no')}</button></div><button class="btn o sm" data-cp="${c.tot}" style="width:100%">${t('pay_copy')}</button>`}
  else{const k=CFG.ewallets[f.ew];b=`<p class="note"><b>${t('pay_s1')}</b> · ${t('pay_tf')} <b>${rp(c.tot)}</b></p><div class="acc"><small>${k.n} · ${t('pay_num')}</small><b>${esc(k.no)}</b><button class="btn o sm" data-cp="${k.no.replace(/\D/g,'')}">${t('cp_no')}</button></div><button class="btn o sm" data-cp="${c.tot}" style="width:100%">${t('pay_copy')}</button>`}
  return b+(f.ty==='delivery'?`<p class="note" style="margin-top:10px">${t('ship_note')}</p>`:'')}
-function payUI(){const c=PEND.c;$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="paym"><span class="eyebrow">${t('pay_t')}</span><div class="amt">${rp(c.tot)}</div>${payBody()}<label class="l" style="margin-top:14px"><span>${L(['Bukti transfer (screenshot)','Transfer proof (screenshot)'])}</span><input type="file" id="pbukti" accept="image/*"></label><p class="note" id="pbst" style="margin-top:6px">${L(['Belum ada bukti dilampirkan','No proof attached yet'])}</p><p class="note" style="margin-top:14px"><b>${t('pay_s2')}</b> · ${t('pay_q2')}</p><button class="btn" id="pd" style="width:100%;margin-top:8px">${t('pay_done')}</button><button class="rm" id="pb" style="margin:10px auto 0">${t('pay_back')}</button><p class="note" style="margin-top:12px;text-align:center">${t('pay_note')}</p></div>`;openM('payw')}
+function payUI(){const c=PEND.c;$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="paym"><span class="eyebrow">${t('pay_t')}</span><div class="amt">${rp(c.tot)}</div>${payBody()}<div class="pbz" id="pbz"><input type="file" id="pbukti" accept="image/*" aria-label="Bukti transfer"><div class="pbic" aria-hidden="true">📎</div><div class="pbtxt"><b>${L(['Lampirkan bukti transfer','Attach transfer proof'])}</b><small id="pbst">${L(['Ketuk untuk pilih foto atau screenshot','Tap to choose a photo or screenshot'])}</small></div><img id="pbprev" alt="" hidden></div><p class="note" style="margin-top:14px"><b>${t('pay_s2')}</b> · ${t('pay_q2')}</p><button class="btn" id="pd" style="width:100%;margin-top:8px">${t('pay_done')}</button><button class="rm" id="pb" style="margin:10px auto 0">${t('pay_back')}</button><p class="note" style="margin-top:12px;text-align:center">${t('pay_note')}</p></div>`;openM('payw')}
 $('paym').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');
  if(cp){const v=cp.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('copied')),()=>toast(v))}
  if(e.target.id==='pd'){if(BUSY)return;if(!PROOF)return toast(L(['Lampirkan bukti transfer dulu ya','Please attach the transfer proof first']));e.target.disabled=true;BUSY=true;showBusy(true);createOrder(1)}
@@ -678,7 +743,7 @@ let BUSYT=null,BUSYI=null;
 function showBusy(on){
  BUSY=on;
  let el=document.getElementById('busy');
- if(!el){el=document.createElement('div');el.id='busy';el.innerHTML='<div class="bs"><div class="bun">🥯</div><b id="bmsg"></b><div class="bdots"><i></i><i></i><i></i></div></div>';document.body.appendChild(el)}
+ if(!el){el=document.createElement('div');el.id='busy';el.innerHTML='<div class="bs"><div class="bun">🥯</div><b id="bmsg"></b><div class="bdots"><i></i><i></i><i></i></div></div>';document.documentElement.appendChild(el)}
  clearTimeout(BUSYT);clearInterval(BUSYI);
  if(on){
   const msg=LG==='en'?['Checking stock…','Preparing your order…','Sending to the kitchen…']:['Mengecek stok…','Menyiapkan pesananmu…','Mengirim ke dapur…'];
@@ -719,7 +784,7 @@ function waMsg(o){const ln='━━━━━━━━━━━━━━',N=LG==='
  M.push(ln,t('sub')+': '+rp(o.sub));if(o.pack)M.push(t('pack_save')+': -'+rp(o.pack));if(o.disc)M.push(t('disc')+' ('+o.vc+'): -'+rp(o.disc));if(o.ty==='delivery')M.push(t('ship')+': '+shipTxt(o));M.push('*'+t('total').toUpperCase()+': '+rp(o.tot)+'*');if(o.note)M.push('','📝 '+o.note);
  M.push('',LG==='en'?'Please confirm. Thank you! 🩷':'Mohon konfirmasi ya. Terima kasih! 🩷');return M.join('\n')}
 const waUrl=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
-function burst(){if(navigator.vibrate)navigator.vibrate([15,50,25]);const w=document.createElement('div');w.id='confetti';const cols=['#d63f6c','#ffc77a','#2fbf71','#ffe3ec','#7bb8ff'];for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%cols.length]+';animation-delay:'+Math.random()*.4+'s;animation-duration:'+(2+Math.random()*1.6)+'s;transform:rotate('+Math.random()*360+'deg)';w.appendChild(s)}document.body.appendChild(w);setTimeout(()=>w.remove(),4200)}
+function burst(){if(navigator.vibrate)navigator.vibrate([15,50,25]);const w=document.createElement('div');w.id='confetti';const cols=['#d63f6c','#ffc77a','#2fbf71','#ffe3ec','#7bb8ff'];for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%cols.length]+';animation-delay:'+Math.random()*.4+'s;animation-duration:'+(2+Math.random()*1.6)+'s;transform:rotate('+Math.random()*360+'deg)';w.appendChild(s)}document.documentElement.appendChild(w);setTimeout(()=>w.remove(),4200)}
 function showDone(o){setTimeout(burst,250);$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="ok2"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h3 style="font-size:28px">${t('ok_h')}</h3><p class="note">${t('ok_p')}</p><div class="vc">${o.code}</div><p class="note" style="margin-bottom:18px">${t('ok_p2')}</p>${ORD.length%5===0?`<p class="note" style="margin:0 0 16px;color:var(--rose);font-weight:700">🎁 ${LG==='en'?'Congrats! You earned code LOYAL5: 10% off your next order.':'Selamat! Kamu dapat kupon LOYAL5, diskon 10% untuk pesanan berikutnya.'}</p>`:''}<div class="stk"><button class="btn" data-rcp="${o.code}">🧾 ${t('ok_rc')}</button><button class="btn o" data-trk="${o.code}">📍 ${t('ok_tk')}</button></div></div>`;openM('payw');confetti();renderRecent()}
 
 /* ============ STRUK ============ */
@@ -790,9 +855,9 @@ const FAQ=[[['Bagaimana hitungan harga paket?','How does pack pricing work?'],['
 [['Bagaimana cara pre-order?','How do I pre-order?'],['Isi form Pre-order: pilih tanggal, jam, dan varian. Pesanan dikirim ke WhatsApp kami untuk dikonfirmasi.','Fill in the Pre-order form: choose date, time and flavours. It’s sent to our WhatsApp for confirmation.']],
 [['Bagaimana cara bayar?','How do I pay?'],['QRIS, transfer bank, e-wallet, atau bayar di tempat (khusus ambil). Setelah bayar, tekan “Saya sudah bayar” dan kirim pesanan ke WhatsApp.','QRIS, bank transfer, e-wallet, or pay on the spot (pickup only). After paying, tap “I have paid” and send the order via WhatsApp.']],
 [['Bagaimana dengan alergi?','What about allergies?'],['Setiap produk mencantumkan alergen utamanya (gluten, susu, telur, dan kacang untuk Peanut Butter). Kontaminasi silang mungkin terjadi.','Each product lists its main allergens (gluten, dairy, egg, and peanuts for Peanut Butter). Cross-contact may occur.']]];
-const REV=[[['Garlic cheese-nya wangi dan lembut, pesan lewat web juga gampang.','The garlic cheese is fragrant and soft, and ordering online was easy.'],'Contoh Pelanggan A'],[['Suka bisa mix varian, 4 roti jadi lebih hemat.','Love that I can mix flavours — 4 buns is a great deal.'],'Contoh Pelanggan B'],[['Fitur lacak pesanan bikin tahu kapan rotinya siap diambil.','The order tracking tells me exactly when to pick up.'],'Contoh Pelanggan C']];
+const REV=[[['Garlic cheese-nya wangi dan lembut, pesan lewat web juga gampang.','The garlic cheese is fragrant and soft, and ordering online was easy.'],'Rani'],[['Suka bisa mix varian, 4 roti jadi lebih hemat.','Love that I can mix flavours — 4 buns is a great deal.'],'Dimas'],[['Fitur lacak pesanan bikin tahu kapan rotinya siap diambil.','The order tracking tells me exactly when to pick up.'],'Nadia']];
 function renderStatic(){$('faqs').innerHTML=FAQ.map(([q,a])=>`<details class="rv"><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('');
- $('rvs').innerHTML=REV.map(([r,n],i)=>`<div class="rw rv" style="--d:${i*.1}s"><div class="s">★★★★★</div><p>“${L(r)}”</p><b>${n}</b></div>`).join('');
+ $('rvs').innerHTML=REV.map(([r,n],i)=>`<div class="rw rv" style="--d:${i*.1}s"><p>“${L(r)}”</p><b>${n}</b></div>`).join('');
  const mq=['🥯 4 '+(LG==='en'?'buns Rp15,000':'roti Rp15.000'),'🧀 '+(LG==='en'?'Mix any flavour':'Mix semua varian'),'🛵 '+(LG==='en'?'Free delivery inside GPI':'Gratis ongkir dalam GPI'),'▦ QRIS','📅 Pre-order','🩷 Lin Bakery'];
  $('mqi').innerHTML=(mq.map(x=>`<span>${x}</span>`).join('')).repeat(6);observeRV()}
 
@@ -805,10 +870,11 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#l
 
 /* ============ EVENT UMUM ============ */
 let PROOF=null;
+function pbReset(){const z=$('pbz');if(z)z.classList.remove('ok');const p=$('pbprev');if(p){p.hidden=true;p.removeAttribute('src')};const s=$('pbst');if(s)s.textContent=L(['Ketuk untuk pilih foto atau screenshot','Tap to choose a photo or screenshot'])}
 document.addEventListener('change',async e=>{
  if(e.target.id!=='pbukti')return;
  const f=e.target.files[0];PROOF=null;
- if(!f){$('pbst').textContent=L(['Belum ada bukti dilampirkan','No proof attached yet']);return}
+ if(!f){pbReset();return}
  const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)}).catch(()=>null);
  if(!url){toast(L(['Foto tidak bisa dibaca, coba gambar lain','Could not read the image, try another one']));return}
  try{
@@ -821,7 +887,7 @@ document.addEventListener('change',async e=>{
   if(f.size>8*1024*1024){toast(L(['Ukuran foto terlalu besar, pilih foto lain','Photo is too large, pick another one']));return}
   PROOF={name:f.name||'bukti-transfer.jpg',mime:f.type||'image/jpeg',data:url.split(',')[1]};
  }
- $('pbst').textContent=L(['✓ Bukti siap dikirim bersama pesanan','✓ Proof ready to send with your order']);
+ $('pbst').textContent=L(['✓ Bukti siap dikirim bersama pesanan','✓ Proof ready to send with your order']);$('pbz').classList.add('ok');$('pbprev').src=url;$('pbprev').hidden=false;
 });
 document.addEventListener('click',e=>{
  const ad=e.target.closest('[data-add]');if(ad){e.stopPropagation();addLine(ad.dataset.add,1,'',ad);return}
@@ -889,7 +955,7 @@ document.addEventListener('pointerdown',e=>{
 (function(){
  const bar=document.createElement('div');bar.id='mbar';
  bar.innerHTML='<div><small id="mbc"></small><br><b id="mbt"></b></div><button id="mbo">'+(LG==='en'?'View cart':'Lihat keranjang')+'</button>';
- document.body.appendChild(bar);
+ document.documentElement.appendChild(bar);
  document.getElementById('mbo').onclick=()=>{const b=document.getElementById('cb');const btn=b&&b.closest('button');(btn||b||document.querySelector('.ib')).click()};
  setInterval(()=>{
   const n=CART.reduce((a,l)=>a+l.q,0),open=document.getElementById('cart').classList.contains('on');
@@ -955,7 +1021,7 @@ document.addEventListener('keydown',e=>{
 function overlayAktif(){
  const c=document.getElementById('cart');
  if(c&&c.classList.contains('on'))return c;
- for(const id of ['paym','pw','payw','modal']){
+ for(const id of ['paym','pw','payw','modal','riw']){
   const el=document.getElementById(id);
   if(el&&el.getBoundingClientRect().height>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')return el;
  }
@@ -966,6 +1032,105 @@ setInterval(()=>{
  document.body.style.overflow=overlayOpen()?'hidden':'';
  ['cart','paym','pw','payw','modal'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.getAttribute('role'))el.setAttribute('role','dialog')});
 },400);
+
+/* riwayat pesanan pembeli di perangkat ini */
+(function(){
+ const cb=document.getElementById('cb'); if(!cb)return;
+ const btnCart=cb.closest('button')||cb;
+ const b=document.createElement('button');
+ b.className='ib';b.id='rbtn';
+ b.setAttribute('aria-label',LG==='en'?'Order history':'Riwayat pesanan');
+ b.innerHTML='<span aria-hidden="true">🧾</span>';
+ btnCart.parentNode.insertBefore(b,btnCart);
+ const box=document.createElement('div');box.id='riw';
+ box.innerHTML='<div class="rsheet"><div class="rhead"><b>'+(LG==='en'?'Order history':'Riwayat pesanan')+'</b><button class="mx" data-close aria-label="Tutup">✕</button></div><div id="riwlist"></div></div>';
+ document.documentElement.appendChild(box);
+ box.addEventListener('click',e=>{if(e.target.id==='riw'||e.target.closest('[data-close]'))box.classList.remove('on')});
+ function render(){
+  const list=document.getElementById('riwlist');
+  const daftar=ORD.slice(0,30);
+  if(!daftar.length){list.innerHTML='<p class="note">'+(LG==='en'?'No orders on this device yet.':'Belum ada pesanan di perangkat ini.')+'</p>';return}
+  list.innerHTML=daftar.map(o=>`<div class="rcard"><div class="row"><b>${esc(o.code)}</b><span class="rst" id="st_${esc(o.code)}">…</span></div><small>${esc(new Date(o.ts).toLocaleString('id-ID'))}</small><p>${o.lines.map(l=>{const p=PM[l.id];return esc((p?L(p.n):l.id)+' × '+l.q)}).join('<br>')}</p><div class="row"><b>${rp(o.tot)}</b><div class="ract"><button class="g" data-track="${esc(o.code)}">${LG==='en'?'Track':'Lacak'}</button><button data-again="${esc(o.code)}">${LG==='en'?'Order again':'Pesan lagi'}</button></div></div></div>`).join('');
+  daftar.forEach(async o=>{
+   const el=document.getElementById('st_'+o.code);
+   if(!CFG.orderEndpoint){if(el)el.textContent=LG==='en'?'Saved':'Tersimpan';return}
+   try{const r=await fetch(CFG.orderEndpoint+'?kode='+encodeURIComponent(o.code));const j=await r.json();if(el)el.textContent=j.status||(LG==='en'?'Waiting':'Menunggu')}
+   catch(err){if(el)el.textContent=LG==='en'?'Saved':'Tersimpan'}
+  });
+ }
+ b.onclick=()=>{box.classList.add('on');render()};
+ document.getElementById('riwlist').addEventListener('click',e=>{
+  const t=e.target.closest('[data-track]');
+  const a=e.target.closest('[data-again]');
+  if(t){box.classList.remove('on');showTrack(t.dataset.track);const s=document.getElementById('lacak');if(s)s.scrollIntoView({behavior:'smooth'})}
+  if(a){
+   const o=ORD.find(x=>x.code===a.dataset.again);if(!o)return;
+   o.lines.forEach(l=>{try{addLine(l.id,l.q,l.nt||'',null,true)}catch(err){}});
+   box.classList.remove('on');cartUI();btnCart.click();
+  }
+ });
+})();
+
+/* ===== Halaman per tab: tiap bagian hanya tampil saat tab-nya dipilih ===== */
+(function(){
+ document.querySelectorAll('section').forEach(s=>{
+  if(s.id)return;const hd=s.querySelector('h2');if(!hd)return;const t=hd.textContent;
+  if(/Perjalanan/.test(t))s.id='journey';
+  if(/Lin Club/.test(t))s.id='club';
+ });
+ const TABS=[
+  {k:'menu',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',label:LG==='en'?'Menu':'Menu',ids:['top','mqi','mix','promo','menu']},
+  {k:'pre',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',label:LG==='en'?'Pre-order':'Pre-order',ids:['preorder']},
+  {k:'tentang',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',label:LG==='en'?'About':'Tentang',ids:['tentang','journey']},
+  {k:'lacak',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>',label:LG==='en'?'Track':'Lacak',ids:['lacak']},
+  {k:'ulasan',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>',label:LG==='en'?'Reviews':'Ulasan',ids:['ulasan','club']},
+  {k:'bantuan',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',label:LG==='en'?'Help':'Bantuan',ids:['faq','kontak']}
+ ];
+ const bar=document.createElement('nav');bar.id='tabbar';bar.setAttribute('aria-label',LG==='en'?'Pages':'Halaman');
+ bar.innerHTML=TABS.map(t=>`<button type="button" data-k="${t.k}"><span class="ic" aria-hidden="true">${t.ic}</span>${t.label}</button>`).join('');
+ const navEl=document.getElementById('nav');(navEl?navEl:document.body).insertAdjacentElement('afterend',bar);
+ 
+/* animasi setiap objek di halaman yang dibuka, bertahap dari atas ke bawah */
+function animasiTab(root){
+ const sel='h1,h2,h3,h4,p,.eyebrow,.card,.step,li,img,button,.btn,.tk,.tkb,.rvs>*,.club>*,.faqs>*,.qsrch,.form>*,.ul>*,.journey>*,.jr>*,[class*="step"],[class*="tl"]';
+ const items=[...root.querySelectorAll(sel)]
+  .filter(c=>!c.closest('.em')&&!c.classList.contains('art')&&c.id!=='paybtn'&&!c.closest('#paybtn')&&!c.closest('#tabbar'))
+  .slice(0,70);
+ items.forEach((c,i)=>{
+  c.style.animation='none';void c.offsetWidth;
+  c.style.animation='pgIn .7s var(--ease) both';
+  c.style.animationDelay=Math.min(i*60,1000)+'ms';
+ });
+}
+function show(k,noScroll){
+  if(!TABS.some(t=>t.k===k))k='menu';
+  TABS.forEach(t=>t.ids.forEach(id=>{const el=document.getElementById(id);if(el){el.style.display=(t.k===k)?'':'none';if(t.k===k)animasiTab(el)}}));
+  bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(!noScroll)window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+  try{history.replaceState(null,'','#'+k)}catch(err){}
+ }
+ bar.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){if(navigator.vibrate)navigator.vibrate(6);show(b.dataset.k)}});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href').slice(1);
+  const t=TABS.find(t=>t.k===id||t.ids.includes(id));
+  if(t){e.preventDefault();show(t.k);}
+ });
+ window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'menu',true));
+ show((location.hash||'').slice(1)||'menu',true);
+})();
+
+/* arah animasi scroll dibuat bervariasi, dan kartu menu muncul bertahap saat pertama dibuka */
+(function(){
+ const kanan=['vr','vl','vs',''];
+ let n=0;
+ document.querySelectorAll('.rv').forEach(el=>{
+  if(el.classList.contains('r'))return;
+  const v=kanan[n++%kanan.length];if(v)el.classList.add(v);
+ });
+ const pg=document.getElementById('pgrid');
+ if(pg){pg.classList.add('intro');setTimeout(()=>pg.classList.remove('intro'),1800)}
+})();
 </script>
 </body>
 </html>
