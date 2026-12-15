@@ -512,6 +512,27 @@ table.t tr:hover td{background:#fffafc}
 }
 @media(max-width:480px){.hero-adm{grid-template-columns:1fr}#adsite{display:none}}
 @media(max-width:420px){.nv .logo{white-space:nowrap;font-size:19px;gap:6px}}
+/* ====== PENYEMPURNAAN ====== */
+@media(max-width:640px){
+ #tabbar{display:grid!important;grid-template-columns:repeat(4,1fr);overflow:visible;gap:2px}
+ #tabbar button{min-width:0;min-height:46px!important;padding:4px 2px!important;transition:min-height .3s var(--ease),transform .25s var(--ease),background .35s}
+ #tabbar button .ic{transition:height .3s var(--ease),opacity .25s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+ #tabbar.mini button{min-height:32px!important}
+ #tabbar.mini button .ic{height:0;opacity:0}
+}
+.wrv{display:grid;gap:12px;max-width:560px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.wrv input,.wrv textarea{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--blush);outline:0;color:var(--ink)}
+.wrv input:focus,.wrv textarea:focus{border-color:var(--rose)}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:34px;line-height:1;color:#e6d3da;cursor:pointer;transition:color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.stars label:hover{transform:scale(1.2) rotate(-8deg)}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#f5a623}
+.stars input:focus-visible+label{outline:2px solid var(--rose);border-radius:6px}
+#homelokasi{padding-bottom:56px}
+.club>*{min-width:0}
+@media(max-width:560px){.club{padding:30px 20px}.club form{flex-direction:column;border-radius:22px;padding:8px}.club input{flex:none;width:100%;padding:12px 14px}.club form .btn{width:100%}}
+.pbz[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Bakery", "name": "Lin Bakery", "description": "Roti bun lembut dengan berbagai varian, pesan online untuk diambil atau diantar.", "priceRange": "Rp"}, {"@type": "Product", "name": "Garlic Cheese", "description": "Roti lembut dengan aroma bawang putih dan keju gurih.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Moza Cheese", "description": "Roti lembut isian keju mozzarella yang creamy dan mulur.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Choco Milk", "description": "Roti lembut isian cokelat susu yang manis dan creamy.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Cheese Milk", "description": "Roti lembut dengan isian krim susu dan keju.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Peanut Butter", "description": "Roti lembut isian selai kacang yang creamy dan gurih.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Abon Original", "description": "Roti lembut taburan abon gurih sedikit manis.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Abon Spicy", "description": "Roti lembut taburan abon berbumbu pedas.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}, {"@type": "Product", "name": "Puding Fla", "description": "Puding bulat lembut dengan fla manis dan keju parut.", "brand": {"@type": "Brand", "name": "Lin Bakery"}, "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": "4000", "availability": "https://schema.org/InStock"}}]}</script>
 </head>
@@ -541,6 +562,9 @@ table.t tr:hover td{background:#fffafc}
 <section class="hsec" id="unggulan"></section>
 <section class="hsec" id="carapesan"></section>
 <section class="hsec" id="keunggulan"></section>
+<section class="hsec" id="homeulasan"></section>
+<section class="hsec" id="homefaq"></section>
+<section class="hsec" id="homelokasi"></section>
 <section class="mix" id="mix"><div class="wrap"><div class="mxg">
 <div class="rv l"><span class="eyebrow" data-t="mx_eye">Mix & match</span><h2 style="font-size:clamp(28px,4vw,42px)" data-t="mx_h">Racik paket rotimu</h2>
 <p style="color:var(--mut);margin-top:10px" data-t="mx_p">Semua varian bisa di-mix sesuka hati. Tiap 4 roti otomatis jadi paket hemat Rp15.000, sisanya Rp4.000 per roti.</p>
@@ -585,7 +609,7 @@ table.t tr:hover td{background:#fffafc}
 <section id="tentang"><div class="wrap ab">
 <div class="av rv l"><span data-art="garlic" data-steam="1"></span></div>
 <div class="rv r"><span class="eyebrow" data-t="a_eye">Tentang kami</span><h2 style="font-size:clamp(28px,4vw,42px)" data-t="a_h">Bun lembut, dibuat segar tiap hari</h2>
-<p style="color:var(--mut);margin-top:12px" data-t="a_p">Lin Bakery fokus pada satu hal: roti bun yang lembut dengan pilihan rasa yang bisa kamu campur sendiri. Dari garlic cheese yang gurih sampai choco sweet yang manis, semuanya dibuat segar dan dijual dengan harga ramah.</p>
+<p style="color:var(--mut);margin-top:12px" data-t="a_p">Lin Bakery fokus pada satu hal: roti bun yang lembut dengan pilihan rasa yang bisa kamu campur sendiri. Dari garlic cheese yang gurih sampai Choco Milk yang manis, semuanya dibuat segar dan dijual dengan harga ramah.</p>
 <div class="ft"><div><i>🧈</i><p><b data-t="a_f1">Bahan pilihan</b><span data-t="a_f1s">Keju, cokelat, dan selai yang kami pilih sendiri.</span></p></div><div><i>⏳</i><p><b data-t="a_f2">Adonan diistirahatkan</b><span data-t="a_f2s">Tekstur empuk dan aroma lebih dalam.</span></p></div><div><i>🔥</i><p><b data-t="a_f3">Dibuat harian</b><span data-t="a_f3s">Stok mengikuti hasil panggang hari ini.</span></p></div></div>
 </div></div></section>
 
@@ -596,9 +620,9 @@ table.t tr:hover td{background:#fffafc}
 <div class="tkb rv"><form class="tkf" id="tkf"><input id="tkc" data-tp="t_in" placeholder="Contoh: LB-0612-123" aria-label="Kode pesanan"><button class="btn" type="submit" data-t="t_btn">Cek status</button></form>
 <div class="rcnt" id="rcnt"></div><div id="tkr"></div></div></div></section>
 
-<section id="ulasan"><div class="wrap"><div class="sh rv"><span class="eyebrow" data-t="r_eye">Ulasan</span><h2 data-t="r_h">Kata mereka</h2></div><div class="rvs" id="rvs"></div><p class="smp" data-t="r_smp"></p></div></section>
+<section id="ulasan"><div class="wrap"><div class="sh rv"><span class="eyebrow" data-t="r_eye">Ulasan</span><h2 data-t="r_h">Kata mereka</h2></div><div class="rvs" id="rvs"></div></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="club rv"><div><h2 data-t="cl_h">Gabung Lin Club</h2><p data-t="cl_p">Simpan emailmu untuk kabar menu baru dan promo.</p></div><form id="clf"><input type="email" required data-tp="cl_in" placeholder="Email kamu" aria-label="Email"><button class="btn sm" type="submit" data-t="cl_btn">Gabung</button></form></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="club rv"><div><h2 data-t="cl_h">Gabung Lin Club</h2><p data-t="cl_p">Kirim emailmu lewat WhatsApp untuk kabar menu baru dan promo.</p></div><form id="clf"><input type="email" required data-tp="cl_in" placeholder="Email kamu" aria-label="Email"><button class="btn sm" type="submit" data-t="cl_btn">Gabung via WhatsApp</button></form></div></div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px"><div class="sh rv"><span class="eyebrow">FAQ</span><h2 data-t="q_h">Pertanyaan yang sering muncul</h2></div><div id="faqs"></div></div></section>
 
@@ -641,13 +665,14 @@ function applyStore(){
 <script>
 /* ============ KONFIGURASI — GANTI SESUAI TOKO ============ */
 const CFG={
-  orderEndpoint:'https://script.google.com/macros/s/AKfycbwNh_XHY18GErhS1bD1KsB9DEe1wpOHo-Pe0fEwECVivhzvyUOAC8J2RbC8PzgFbzJV/exec', // URL Web App Google Apps Script (lihat panduan). Kosongkan = tidak kirim otomatis
+  orderEndpoint:'', // Google Apps Script diputus: pesanan hanya dikirim lewat WhatsApp
 
   wa:'6285179807986',            // WhatsApp penerima pesanan & struk: 0851-7986-7980
   waShow:'0851-7986-7980',
   banks:[], // kosong = transfer bank tidak ditampilkan; isi di Pengaturan admin
   ewallets:[], // kosong = e-wallet tidak ditampilkan; isi di Pengaturan admin
   zones:[{id:0,l:['Dalam GPI — gratis ongkir (min. 1 paket = 4 roti)','Inside GPI — free delivery (min. 1 pack = 4 buns)']},{id:1,l:['Luar GPI — ongkir tergantung jarak','Outside GPI — fee depends on distance']}],
+  alamat:'', // isi alamat toko, mis. 'GPI Blok A No. 1' -> otomatis tampil di Beranda & Kontak
   open:6.5,close:20
 };
 let BUN_P=4000,PACK_N=4,PACK_P=15000;            // Rp4.000/roti, tiap 4 roti = Rp15.000
@@ -684,19 +709,19 @@ const TX=[
 ['pre_l1','Pilih tanggal dan jam ambil/antar sesuka kamu, mulai besok.','Choose any pickup/delivery date and time, starting tomorrow.'],['pre_l2','Varian bebas di-mix, harga paket langsung dihitung otomatis.','Mix flavours freely — pack pricing is calculated automatically.'],['pre_l3','Gratis ongkir dalam GPI untuk 1 paket (4 roti). Luar GPI tergantung jarak.','Free delivery inside GPI for 1 pack (4 buns). Outside GPI depends on distance.'],['pre_l4','Pre-order dikonfirmasi lewat WhatsApp, termasuk info pembayaran.','Pre-orders are confirmed via WhatsApp, including payment info.'],
 ['f_name','Nama','Name'],['f_wa','No. WhatsApp','WhatsApp no.'],['pre_date','Tanggal','Date'],['pre_time','Jam','Time'],['pre_items','Pilih varian','Choose flavours'],['pre_total','Perkiraan total','Estimated total'],['c_note','Catatan','Notes'],['pre_send','Kirim pre-order ke WhatsApp','Send pre-order via WhatsApp'],['pre_ok','Pre-order dikirim ke WhatsApp ✓','Pre-order sent to WhatsApp ✓'],['pre_none','Pilih minimal 1 roti dulu ya','Please pick at least 1 item'],
 ['a_eye','Tentang kami','About us'],['a_h','Bun lembut, dibuat segar tiap hari','Soft buns, made fresh daily'],
-['a_p','Lin Bakery fokus pada satu hal: roti bun yang lembut dengan pilihan rasa yang bisa kamu campur sendiri. Dari garlic cheese yang gurih sampai choco sweet yang manis, semuanya dibuat segar dan dijual dengan harga ramah.','Lin Bakery focuses on one thing: soft buns in flavours you can mix yourself. From savoury garlic cheese to sweet choco, all made fresh and priced friendly.'],
+['a_p','Lin Bakery fokus pada satu hal: roti bun yang lembut dengan pilihan rasa yang bisa kamu campur sendiri. Dari garlic cheese yang gurih sampai Choco Milk yang manis, semuanya dibuat segar dan dijual dengan harga ramah.','Lin Bakery focuses on one thing: soft buns in flavours you can mix yourself. From savoury garlic cheese to sweet choco, all made fresh and priced friendly.'],
 ['a_f1','Bahan pilihan','Chosen ingredients'],['a_f1s','Keju, cokelat, dan selai yang kami pilih sendiri.','Cheese, chocolate and spreads we pick ourselves.'],['a_f2','Adonan diistirahatkan','Well-rested dough'],['a_f2s','Tekstur empuk dan aroma lebih dalam.','Fluffy texture, deeper aroma.'],['a_f3','Dibuat harian','Made daily'],['a_f3s','Stok mengikuti hasil panggang hari ini.','Stock follows today’s bake.'],
 ['s_eye','Dari dapur kami','From our kitchen'],['s_h','Perjalanan sebuah bun','The journey of a bun'],
 ['s1h','Uleni','Knead'],['s1p','Adonan diuleni pelan sampai kalis dan elastis.','Dough is kneaded gently until smooth and elastic.'],['s2h','Fermentasi','Ferment'],['s2p','Dibiarkan mengembang alami, tanpa terburu-buru.','Left to rise naturally, never rushed.'],
 ['s3h','Panggang','Bake'],['s3p','Masuk oven, keluar harum dan keemasan.','In the oven, out fragrant and golden.'],['s4h','Kemas','Pack'],['s4p','Dikemas rapi, siap diambil atau diantar.','Neatly packed, ready for pickup or delivery.'],
 ['t_eye','Lacak pesanan','Track order'],['t_h','Pesananmu sampai mana?','Where is your order?'],['t_p','Masukkan kode pesanan dari struk.','Enter the order code from your receipt.'],['t_in','Contoh: LB-0612-123','e.g. LB-0612-123'],['t_btn','Cek status','Check status'],
 ['r_eye','Ulasan','Reviews'],['r_h','Kata mereka','What they say'],
-['cl_h','Gabung Lin Club','Join Lin Club'],['cl_p','Simpan emailmu untuk kabar menu baru dan promo.','Save your email for new menu updates and promos.'],['cl_in','Email kamu','Your email'],['cl_btn','Gabung','Join'],
+['cl_h','Gabung Lin Club','Join Lin Club'],['cl_p','Kirim emailmu lewat WhatsApp untuk kabar menu baru dan promo.','Send us your email on WhatsApp for new menu updates and promos.'],['cl_in','Email kamu','Your email'],['cl_btn','Gabung via WhatsApp','Join via WhatsApp'],
 ['q_h','Pertanyaan yang sering muncul','Frequently asked questions'],['k_eye','Kontak','Contact'],['k_h','Mampir, kami tunggu','Drop by, we’re waiting'],['k1h','Area antar','Delivery area'],['k1p','Dalam GPI gratis ongkir (min. 1 paket = 4 roti). Luar GPI tergantung jarak.','Inside GPI free delivery (min. 1 pack = 4 buns). Outside GPI depends on distance.'],['k2h','Jam buka','Opening hours'],['k2p','Buka setiap hari','Open every day'],
 ['ca_h','Keranjang','Your cart'],
 /* dinamis */
 ['all','Semua','All'],['cat_bun','🥯 Roti Bun','🥯 Buns'],['cat_pudding','🍮 Pudding','🍮 Pudding'],
-['out','Habis','Sold out'],['left','Sisa','Only'],['fresh','Baru matang jam','Fresh out at'],['fresh_p','Baru dibuat jam','Freshly made at'],['soon','Keluar oven','Out at'],['soon_p','Siap jam','Ready at'],
+['out','Habis','Sold out'],['left','Sisa','Only'],['fresh','Jadwal oven','Oven time'],['fresh_p','Jadwal siap','Ready time'],['soon','Jadwal oven','Oven time'],['soon_p','Jadwal siap','Ready time'],
 ['none','Tidak ada yang cocok','Nothing matches'],['none2','Coba kata kunci atau filter lain.','Try another keyword or filter.'],
 ['oven_fresh','Baru keluar oven:','Fresh from the oven:'],['oven_next','Oven berikutnya','Next batch'],['oven_all','Semua batch hari ini sudah matang — stok terbatas!','All of today’s batches are baked — limited stock!'],['oven_none','Stok hari ini habis. Pre-order untuk besok ya!','Sold out today. Pre-order for tomorrow!'],
 ['add','Tambah','Add'],['addc','Tambah ke keranjang','Add to cart'],['added','ditambahkan 🛍️','added 🛍️'],['maxstk','Stok tidak cukup','Not enough stock'],['contains','Mengandung','Contains'],['note_ph','Catatan (opsional)','Notes (optional)'],
@@ -713,14 +738,14 @@ const TX=[
 ['v_name','Isi nama dan nomor WhatsApp dulu ya','Please fill in your name and WhatsApp number'],['v_addr','Isi alamat antar dulu ya','Please enter the delivery address'],['v_slot','Pilih jam ambil/antar','Choose a pickup/delivery time'],['v_empty','Keranjang masih kosong','Your cart is empty'],
 ['today','Hari ini','Today'],['tmr','Besok','Tomorrow'],
 ['pay_t','Pembayaran','Payment'],['pay_s1','Langkah 1','Step 1'],['pay_s2','Langkah 2','Step 2'],['pay_q1','Scan QRIS di bawah dengan e-wallet atau m-banking, lalu ketik nominal','Scan the QRIS below with any e-wallet or mobile banking app, then enter'],
-['pay_q2','Setelah transfer, lampirkan bukti di bawah lalu tekan tombol kirim.','After transferring, attach the proof below and tap send.'],['pay_done','Kirim pesanan + bukti','Send order + proof'],['pay_copy','Salin nominal','Copy amount'],['pay_save','Simpan QRIS','Save QRIS'],['copied','Tersalin ✓','Copied ✓'],['pay_num','Nomor e-wallet','E-wallet number'],['pay_an','a.n.','under'],['pay_tf','Transfer tepat sebesar','Transfer exactly'],['pay_back','← Ubah pesanan','← Edit order'],['cp_no','Salin nomor','Copy number'],
+['pay_q2','Setelah transfer, tekan tombol di bawah, lalu kirim pesanan lewat WhatsApp.','After transferring, tap the button below, then send your order on WhatsApp.'],['pay_done','Saya sudah bayar','I have paid'],['pay_copy','Salin nominal','Copy amount'],['pay_save','Simpan QRIS','Save QRIS'],['copied','Tersalin ✓','Copied ✓'],['pay_num','Nomor e-wallet','E-wallet number'],['pay_an','a.n.','under'],['pay_tf','Transfer tepat sebesar','Transfer exactly'],['pay_back','← Ubah pesanan','← Edit order'],['cp_no','Salin nomor','Copy number'],
 ['pay_note','Pesanan dikonfirmasi manual oleh penjual setelah pembayaran dicek.','The seller confirms your order manually after checking the payment.'],
-['ok_h','Pesanan dicatat!','Order recorded!'],['ok_p','Pesananmu diproses setelah pembayaran dicek oleh penjual.','Your order is processed after the seller checks your payment.'],['ok_p2','Pesananmu sudah kami terima otomatis. Simpan kodenya untuk melacak.','Your order has been received automatically. Save the code to track it.'],['ok_wa','Kirim ke WhatsApp','Send via WhatsApp'],['ok_rc','Lihat struk','View receipt'],['ok_tk','Lacak pesanan','Track order'],
+['ok_h','Satu langkah lagi!','One more step!'],['ok_p','Pesananmu diproses setelah pembayaran dicek oleh penjual.','Your order is processed after the seller checks your payment.'],['ok_p2','Pesanan BELUM masuk ke toko sampai kamu kirim lewat WhatsApp.','Your order has NOT reached the shop until you send it on WhatsApp.'],['ok_wa','Kirim ke WhatsApp','Send via WhatsApp'],['ok_rc','Lihat struk','View receipt'],['ok_tk','Lacak pesanan','Track order'],
 ['rc_h','Struk pesanan','Order receipt'],['rc_no','No. Pesanan','Order no.'],['rc_cus','Pelanggan','Customer'],['rc_type','Tipe','Type'],['rc_pay','Pembayaran','Payment'],['rc_paid','LUNAS','PAID'],['rc_print','Cetak / simpan PDF','Print / save PDF'],['rc_thx','Terima kasih sudah memesan 🩷','Thank you for ordering 🩷'],
 ['st0','Menunggu pembayaran','Awaiting payment'],['st1','Dibayar','Paid'],['st2','Dipanggang','Baking'],['st3','Siap','Ready'],['st4','Selesai','Completed'],
 ['stm0','Pesanan menunggu pembayaran di tempat.','Your order is waiting for payment on the spot.'],['stm1','Pembayaran diterima — pesananmu masuk antrean panggang.','Payment received — your order is in the baking queue.'],['stm2','Pesananmu sedang dipanggang 🔥','Your order is in the oven 🔥'],['stm3','Pesananmu siap! Silakan diambil / sedang diantar.','Your order is ready! Come pick it up / it is on the way.'],['stm4','Pesanan selesai. Terima kasih! 🩷','Order completed. Thank you! 🩷'],
-['t_nf','Kode tidak ditemukan di perangkat ini.','Code not found on this device.'],['t_recent','Pesanan terakhirmu:','Your recent orders:'],['t_dev','Catatan: status tersimpan di peramban ini. Untuk pelacakan lintas perangkat, hubungkan ke database.','Note: status is stored in this browser. For cross-device tracking, connect a database.'],
-['club_ok','Terima kasih! Emailmu sudah tersimpan 🎉','Thanks! Your email has been saved 🎉'],['code_cp','Kode diterapkan: ','Code applied: '],
+['t_nf','Kode tidak ditemukan di perangkat ini.','Code not found on this device.'],['t_recent','Pesanan terakhirmu:','Your recent orders:'],['t_dev','Status terbaru pesanan dikonfirmasi lewat WhatsApp.','The latest order status is confirmed on WhatsApp.'],
+['club_ok','Lanjutkan kirim di WhatsApp ya 🎉','Finish sending in WhatsApp 🎉'],['code_cp','Kode diterapkan: ','Code applied: '],
 ['ad_t','Panel admin','Admin panel'],['ad_pin','Masukkan PIN','Enter PIN'],['ad_bad','PIN salah','Wrong PIN'],['ad_stk','Stok & oven','Stock & oven'],['ad_ord','Pesanan','Orders'],['ad_reset','Reset stok hari ini','Reset today’s stock'],['ad_none','Belum ada pesanan.','No orders yet.'],['ad_note','Admin ini hanya berjalan di peramban ini (tanpa server). Untuk toko sungguhan, gunakan database + login.','This admin runs only in this browser (no server). For a real shop use a database + real login.'],
 ['ad_prod','Produk','Product'],['ad_s','Stok','Stock'],['ad_b','Matang','Ready'],['unp','menunggu bayar','awaiting payment']
 ];
@@ -905,10 +930,10 @@ function payBody(){const f=PEND.fv,c=PEND.c;let b='';
  else if(f.pm==='bank'){const k=CFG.banks[f.bank];b=`<p class="note"><b>${t('pay_s1')}</b> · ${t('pay_tf')} <b>${rp(c.tot)}</b></p><div class="acc"><small>${k.n} · ${t('pay_an')} ${esc(k.an)}</small><b>${esc(k.no)}</b><button class="btn o sm" data-cp="${k.no}">${t('cp_no')}</button></div><button class="btn o sm" data-cp="${c.tot}" style="width:100%">${t('pay_copy')}</button>`}
  else{const k=CFG.ewallets[f.ew];b=`<p class="note"><b>${t('pay_s1')}</b> · ${t('pay_tf')} <b>${rp(c.tot)}</b></p><div class="acc"><small>${k.n} · ${t('pay_num')}</small><b>${esc(k.no)}</b><button class="btn o sm" data-cp="${k.no.replace(/\D/g,'')}">${t('cp_no')}</button></div><button class="btn o sm" data-cp="${c.tot}" style="width:100%">${t('pay_copy')}</button>`}
  return b+(f.ty==='delivery'?`<p class="note" style="margin-top:10px">${t('ship_note')}</p>`:'')}
-function payUI(){const c=PEND.c;$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="paym"><span class="eyebrow">${t('pay_t')}</span><div class="amt">${rp(c.tot)}</div>${payBody()}<div class="pbz" id="pbz"><input type="file" id="pbukti" accept="image/*" aria-label="Bukti transfer"><div class="pbic" aria-hidden="true">📎</div><div class="pbtxt"><b>${L(['Lampirkan bukti transfer','Attach transfer proof'])}</b><small id="pbst">${L(['Ketuk untuk pilih foto atau screenshot','Tap to choose a photo or screenshot'])}</small></div><img id="pbprev" alt="" hidden></div><p class="note" style="margin-top:14px"><b>${t('pay_s2')}</b> · ${t('pay_q2')}</p><button class="btn" id="pd" style="width:100%;margin-top:8px">${t('pay_done')}</button><button class="rm" id="pb" style="margin:10px auto 0">${t('pay_back')}</button><p class="note" style="margin-top:12px;text-align:center">${t('pay_note')}</p></div>`;openM('payw')}
+function payUI(){const c=PEND.c;$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="paym"><span class="eyebrow">${t('pay_t')}</span><div class="amt">${rp(c.tot)}</div>${payBody()}${CFG.orderEndpoint?'':`<p class="note" style="margin-top:12px">📎 ${L(['Simpan bukti transfer, lalu lampirkan di chat WhatsApp.','Keep your transfer proof and attach it in the WhatsApp chat.'])}</p>`}<div class="pbz" id="pbz" ${CFG.orderEndpoint?'':'hidden'}><input type="file" id="pbukti" accept="image/*" aria-label="Bukti transfer"><div class="pbic" aria-hidden="true">📎</div><div class="pbtxt"><b>${L(['Lampirkan bukti transfer','Attach transfer proof'])}</b><small id="pbst">${L(['Ketuk untuk pilih foto atau screenshot','Tap to choose a photo or screenshot'])}</small></div><img id="pbprev" alt="" hidden></div><p class="note" style="margin-top:14px"><b>${t('pay_s2')}</b> · ${t('pay_q2')}</p><button class="btn" id="pd" style="width:100%;margin-top:8px">${t('pay_done')}</button><button class="rm" id="pb" style="margin:10px auto 0">${t('pay_back')}</button><p class="note" style="margin-top:12px;text-align:center">${t('pay_note')}</p></div>`;openM('payw')}
 $('paym').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');
  if(cp){const v=cp.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('copied')),()=>toast(v))}
- if(e.target.id==='pd'){if(BUSY)return;if(!PROOF)return toast(L(['Lampirkan bukti transfer dulu ya','Please attach the transfer proof first']));e.target.disabled=true;BUSY=true;showBusy(true);createOrder(1)}
+ if(e.target.id==='pd'){if(BUSY)return;if(CFG.orderEndpoint&&!PROOF)return toast(L(['Lampirkan bukti transfer dulu ya','Please attach the transfer proof first']));e.target.disabled=true;BUSY=true;showBusy(true);createOrder(1)}
  if(e.target.id==='pb')closeM('payw');
  const w=e.target.closest('[data-wa]');if(w)window.open(w.dataset.wa,'_blank');
  if(e.target.closest('[data-rcp]'))showReceipt(e.target.closest('[data-rcp]').dataset.rcp);
@@ -979,7 +1004,7 @@ function waMsg(o){const ln='━━━━━━━━━━━━━━',N=LG==='
  M.push('',LG==='en'?'Please confirm. Thank you! 🩷':'Mohon konfirmasi ya. Terima kasih! 🩷');return M.join('\n')}
 const waUrl=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
 function burst(){if(navigator.vibrate)navigator.vibrate([15,50,25]);const w=document.createElement('div');w.id='confetti';const cols=['#d63f6c','#ffc77a','#2fbf71','#ffe3ec','#7bb8ff'];for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%cols.length]+';animation-delay:'+Math.random()*.4+'s;animation-duration:'+(2+Math.random()*1.6)+'s;transform:rotate('+Math.random()*360+'deg)';w.appendChild(s)}document.documentElement.appendChild(w);setTimeout(()=>w.remove(),4200)}
-function showDone(o){setTimeout(burst,250);$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="ok2"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h3 style="font-size:28px">${t('ok_h')}</h3><p class="note">${t('ok_p')}</p><div class="vc">${o.code}</div><p class="note" style="margin-bottom:18px">${t('ok_p2')}</p>${ORD.length%5===0?`<p class="note" style="margin:0 0 16px;color:var(--rose);font-weight:700">🎁 ${LG==='en'?'Congrats! You earned code LOYAL5: 10% off your next order.':'Selamat! Kamu dapat kupon LOYAL5, diskon 10% untuk pesanan berikutnya.'}</p>`:''}<div class="stk"><button class="btn" data-rcp="${o.code}">🧾 ${t('ok_rc')}</button><button class="btn o" data-trk="${o.code}">📍 ${t('ok_tk')}</button></div></div>`;openM('payw');confetti();renderRecent()}
+function showDone(o){setTimeout(burst,250);$('paym').innerHTML=`<button class="mx" data-close aria-label="Tutup">✕</button><div class="ok2"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h3 style="font-size:28px">${t('ok_h')}</h3><p class="note">${t('ok_p')}</p><div class="vc">${o.code}</div><p class="note" style="margin-bottom:18px">${t('ok_p2')}</p>${ORD.length%5===0?`<p class="note" style="margin:0 0 16px;color:var(--rose);font-weight:700">🎁 ${LG==='en'?'Congrats! You earned code LOYAL5: 10% off your next order.':'Selamat! Kamu dapat kupon LOYAL5, diskon 10% untuk pesanan berikutnya.'}</p>`:''}${o.pm!=='cash'?`<p class="note" style="margin:0 0 14px">📎 ${L(['Lampirkan juga bukti transfer di chat WhatsApp.','Also attach your transfer proof in the WhatsApp chat.'])}</p>`:''}<div class="stk"><button class="btn" data-wa="${esc(waUrl(waMsg(o)))}">💬 ${t('ok_wa')}</button><button class="btn o" data-rcp="${o.code}">🧾 ${t('ok_rc')}</button><button class="btn o" data-trk="${o.code}">📍 ${t('ok_tk')}</button></div></div>`;openM('payw');confetti();renderRecent()}
 
 /* ============ STRUK ============ */
 function showReceipt(code){const o=ORD.find(x=>x.code===code);if(!o)return;const N=LG==='en'?1:0,paid=o.stage>=1;
@@ -1031,10 +1056,10 @@ window.addEventListener('storage',e=>{if(e.key==='lb2_st'){ST=loadStock();render
 
 /* ============ KONTEN LAIN ============ */
 const FAQ=[[['Bagaimana hitungan harga paket?','How does pack pricing work?'],['Satuan Rp4.000 per roti. Tiap 4 roti (varian boleh dicampur) otomatis jadi paket Rp15.000. Jadi 6 roti = 1 paket + 2 roti = Rp23.000, 8 roti = Rp30.000.','Rp4,000 per bun. Every 4 buns (flavours can be mixed) automatically becomes a Rp15,000 pack. So 6 buns = 1 pack + 2 = Rp23,000 and 8 buns = Rp30,000.']],
-[['Apakah varian boleh dicampur?','Can I mix flavours?'],['Boleh. Kamu bebas mencampur garlic cheese, moza cheese, choco sweet, cheese milk, peanut butter, abon original, dan abon spicy dalam satu paket.','Yes. Mix garlic cheese, moza cheese, choco sweet, cheese milk, peanut butter, original abon and spicy abon in any combination.']],
+[['Apakah varian boleh dicampur?','Can I mix flavours?'],['Boleh. Kamu bebas mencampur garlic cheese, moza cheese, Choco Milk, cheese milk, peanut butter, abon original, dan abon spicy dalam satu paket.','Yes. Mix garlic cheese, moza cheese, Choco Milk, cheese milk, peanut butter, original abon and spicy abon in any combination.']],
 [['Bagaimana ongkir dan area antar?','What about delivery fees and areas?'],['Dalam GPI gratis ongkir untuk pemesanan minimal 1 paket (4 roti). Di luar GPI, ongkir tergantung jarak dan dikonfirmasi lewat WhatsApp.','Inside GPI delivery is free for orders of at least 1 pack (4 buns). Outside GPI the fee depends on distance and is confirmed via WhatsApp.']],
 [['Bagaimana cara pre-order?','How do I pre-order?'],['Isi form Pre-order: pilih tanggal, jam, dan varian. Pesanan dikirim ke WhatsApp kami untuk dikonfirmasi.','Fill in the Pre-order form: choose date, time and flavours. It’s sent to our WhatsApp for confirmation.']],
-[['Bagaimana cara bayar?','How do I pay?'],['QRIS, transfer bank, e-wallet, atau bayar di tempat (khusus ambil). Setelah bayar, tekan “Saya sudah bayar” dan kirim pesanan ke WhatsApp.','QRIS, bank transfer, e-wallet, or pay on the spot (pickup only). After paying, tap “I have paid” and send the order via WhatsApp.']],
+[['Bagaimana cara bayar?','How do I pay?'],['QRIS, transfer bank, e-wallet, atau bayar di tempat (saat ambil, atau COD saat diantar). Setelah bayar, tekan “Saya sudah bayar” dan kirim pesanan ke WhatsApp.','QRIS, bank transfer, e-wallet, or pay cash (at pickup, or on delivery). After paying, tap “I have paid” and send the order via WhatsApp.']],
 [['Bagaimana dengan alergi?','What about allergies?'],['Setiap produk mencantumkan alergen utamanya (gluten, susu, telur, dan kacang untuk Peanut Butter). Kontaminasi silang mungkin terjadi.','Each product lists its main allergens (gluten, dairy, egg, and peanuts for Peanut Butter). Cross-contact may occur.']]];
 const REV=[]; // ulasan hanya dari data yang disetujui admin
 function renderStatic(){$('faqs').innerHTML=FAQ.map(([q,a])=>`<details class="rv"><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('');
@@ -1260,7 +1285,7 @@ setInterval(()=>{
   if(/Lin Club/.test(t))s.id='club';
  });
  const TABS=[
-  {k:'home',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>',label:LG==='en'?'Home':'Beranda',ids:['top','mqi','unggulan','carapesan','keunggulan']},
+  {k:'home',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>',label:LG==='en'?'Home':'Beranda',ids:['top','mqi','unggulan','carapesan','keunggulan','homeulasan','homefaq','homelokasi']},
   {k:'menu',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',label:LG==='en'?'Menu':'Menu',ids:['mix','menu']},
   {k:'promo',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20l-9-9V3h8z"/><path d="M7 7h.01"/></svg>',label:'Promo',ids:['promo']},
   {k:'pre',ic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',label:LG==='en'?'Pre-order':'Pre-order',ids:['preorder']},
@@ -1668,7 +1693,7 @@ function ordDlg(code){
  const form=o.cancel?`<p class="note" style="margin-top:10px">Dibatalkan${o.cnote?': '+esc(o.cnote):''}.</p>`:`<form id="fOrd" data-code="${o.code}" class="fs" style="margin-top:12px"><label class="l"><span>Status pesanan</span><select name="st">${ST_ADM.map((s,i)=>opt(i,s,o.stage)).join('')}</select></label><label class="l"><span>Status bayar</span><select name="py">${Object.keys(PAYL).map(k=>opt(k,PAYL[k],payOf(o))).join('')}</select></label><label class="l"><span>Catatan admin</span><input name="an" value="${esc(o.anote||'')}"></label><p class="err"></p><button class="btn sm" type="submit">Simpan perubahan</button></form>`;
  adDlg(`<span class="eyebrow">${o.code}</span><h3>${esc(o.n)}</h3><p class="note">${esc(o.ph)} · ${fmtDT(o.ts)}</p>
  <div class="kv"><div>Tipe</div><b>${o.ty==='delivery'?'Antar':'Ambil di toko'}</b><div>Jadwal</div><b>${slotLabel(o.slot)}</b>${o.ty==='delivery'?`<div>Alamat</div><b>${esc(o.addr)}</b>`:''}<div>Metode</div><b>${esc(payName(o))}</b><div>Catatan</div><b>${esc(o.note||'-')}</b></div>
- <hr style="border:0;border-top:1px dashed var(--pink);margin:8px 0">${lines}<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:6px"><span>Total</span><span>${money(o.tot)}</span></div>
+ <hr style="border:0;border-top:1px dashed var(--pink);margin:8px 0">${lines}${(d=>d>0?`<div style="display:flex;justify-content:space-between;color:var(--ok)"><span>Potongan paket/promo</span><span>−${money(d)}</span></div>`:'')(o.lines.reduce((a,l)=>a+(l.u||0)*l.q,0)-o.tot)}<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:6px"><span>Total</span><span>${money(o.tot)}</span></div>
  ${form}<div class="rowbtn">${cancelBtn}${wa}</div>`);
 }
 function cancelDlg(code){adDlg(`<span class="eyebrow">${esc(code)}</span><h3>Batalkan pesanan</h3><p class="note" style="margin:6px 0 12px">Stok pesanan akan dikembalikan satu kali (jika pesanan dibuat hari ini). Pembeli akan melihat status "Dibatalkan".</p><form id="fCancel" data-code="${esc(code)}" class="fs"><label class="l"><span>Alasan (wajib)</span><input name="r" required minlength="3"></label><p class="err"></p><button class="btn" type="submit" style="background:var(--bad)">Ya, batalkan pesanan</button></form>`)}
@@ -1975,7 +2000,7 @@ function promoDel(code){S.set('lb2_promo',S.get('lb2_promo',[]).filter(x=>x.code
 function pgSet(){
  const SX=S.get('lb2_set',{}),open=SX.open??CFG.open,close=SX.close??CFG.close;
  const logs=S.get('lb2_log',[]).slice(0,40).map(x=>`<p class="note" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(x.act)}</b> ${esc(x.det)} · ${fmtDT(x.ts)}</p>`).join('')||'<p class="note">Belum ada aktivitas.</p>';
- return `<h1>Pengaturan toko</h1><p class="sub">Tersimpan di perangkat ini. Perubahan langsung berlaku di menu dan checkout.</p>
+ return `<h1>Pengaturan toko</h1><p class="sub">Hanya berlaku di perangkat ini, belum sampai ke pembeli.</p>
  <div class="panel"><h3>Harga, jam, dan pesanan</h3>
  <form id="fSet" class="fs">
  <div class="two"><label class="l"><span>Harga satuan roti (Rp)</span><input name="bunP" type="number" min="1" step="500" value="${BUN_P}"></label><label class="l"><span>Harga paket 4 roti (Rp)</span><input name="packP" type="number" min="1" step="500" value="${PACK_P}"></label></div>
@@ -2063,12 +2088,12 @@ function csvSubs(){csvDl('lin-club-email.csv',[['Email','Tanggal daftar'],...S.g
   await st(code);
   const o=ORD.find(x=>x.code===String(code||'').trim().toUpperCase());
   if(!o||$('tkr').querySelector('.tkitems'))return;
-  $('tkr').insertAdjacentHTML('beforeend',`<div class="tkitems"><p class="note">${fmtDT(o.ts)}</p>${o.lines.map(l=>`<div><span>${l.q}× ${esc(pn(l.id))}</span></div>`).join('')}</div>`);
+  $('tkr').insertAdjacentHTML('beforeend',`<div class="tkitems"><p class="note">${fmtDT(o.ts)}</p>${o.lines.map(l=>`<div><span>${l.q}× ${esc(pn(l.id))}</span></div>`).join('')}<p class="note" style="margin:10px 0">${two('Status terbaru dikonfirmasi lewat WhatsApp.','Latest status is confirmed on WhatsApp.')}</p><a class="btn o sm" target="_blank" rel="noopener" href="${esc(waUrl(waMsg(o)))}">💬 ${two('Kirim pesanan ke WhatsApp','Send order via WhatsApp')}</a></div>`);
  };
  $('tkr').insertAdjacentHTML('afterend','<div id="myPre"></div>');
  function renderMyPre(){
   const u=me(),list=S.get('lb2_pre',[]).filter(x=>!x.cid||(u&&x.cid===u.id)).slice(0,5);
-  $('myPre').innerHTML=list.length?`<div class="tkitems"><b>${two('Pre-order kamu','Your pre-orders')}</b>${list.map(x=>`<div class="ord2" style="display:block;margin-top:10px"><div><b>${esc(x.d)} · ${esc(x.tm)}</b><span class="chip2 ${x.st==='ditolak'?'x':x.st==='menunggu'?'w':'g'}">${esc(PREL[x.st]||x.st)}</span></div><small class="note">${x.items.map(i=>i.q+'× '+esc(pn(i.id))).join(', ')}${x.reason?' · '+esc(x.reason):''}</small></div>`).join('')}</div>`:'';
+  $('myPre').innerHTML=list.length?`<div class="tkitems"><b>${two('Pre-order kamu','Your pre-orders')}</b>${list.map(x=>`<div class="ord2" style="display:block;margin-top:10px"><div><b>${esc(x.d)} · ${esc(x.tm)}</b><span class="chip2 ${x.st==='ditolak'?'x':x.st==='menunggu'?'w':'g'}">${esc(x.st==='menunggu'?two('Konfirmasi via WhatsApp','Confirmed via WhatsApp'):PREL[x.st]||x.st)}</span></div><small class="note">${x.items.map(i=>i.q+'× '+esc(pn(i.id))).join(', ')}${x.reason?' · '+esc(x.reason):''}</small></div>`).join('')}</div>`:'';
  }
  renderMyPre();
  document.addEventListener('click',e=>{if(e.target.closest('#tabbar button[data-k="lacak"]'))renderMyPre()});
@@ -2133,6 +2158,50 @@ pgDash=function(){
  <div class="cols31"><div class="panel"><div class="phead"><h3>Perbandingan penjualan produk</h3><select data-f="per">${opt('7','7 hari',f.per)}${opt('30','30 hari',f.per)}${opt('all','Semua',f.per)}</select></div>${hbars(ps,' pcs')}</div><div class="panel"><h3>Peringatan stok</h3>${alist}</div></div>
  <div class="cols31"><div class="panel"><h3>Pesanan terbaru</h3>${recent}</div><div class="panel"><h3>Aktivitas terbaru</h3>${logs}</div></div>`;
 };
+</script>
+<script>
+/* ===================== PENYEMPURNAAN: beranda lengkap, kirim ke WhatsApp ===================== */
+(function(){
+ const two=(a,b)=>LG==='en'?b:a;
+ const head=(e,h)=>`<div class="sh rv"><span class="eyebrow">${e}</span><h2>${h}</h2></div>`;
+ const box=(i,h,p)=>`<div class="hbox rv"><i>${i}</i><h3>${h}</h3><p>${p}</p></div>`;
+ const hm=d=>String(Math.floor(d)).padStart(2,'0')+'.'+String(Math.round((d%1)*60)).padStart(2,'0');
+ const mapUrl=()=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.alamat);
+ const addrBox=()=>CFG.alamat?box('📍',two('Alamat toko','Our address'),`${esc(CFG.alamat)}<br><a href="${mapUrl()}" target="_blank" rel="noopener">${two('Buka di Maps','Open in Maps')}</a>`):'';
+ function renderMore(){
+  const R=S.get('lb2_rev',[]).filter(r=>r.st==='ok').slice(0,3);
+  $('homeulasan').innerHTML=`<div class="wrap">${head(two('Ulasan','Reviews'),two('Cerita pelanggan','From our customers'))}
+   ${R.length?`<div class="rvs">${R.map(r=>`<div class="rw rv"><div class="s">${'★'.repeat(r.rt)}${'☆'.repeat(5-r.rt)}</div><p>“${esc(r.tx)}”</p><b>${esc(r.nm)}</b></div>`).join('')}</div>`:`<p class="note rv">${two('Belum ada ulasan yang ditampilkan. Sudah coba roti kami? Ceritakan ya.','No reviews shown yet. Tried our buns? Tell us.')}</p>`}
+   <p style="margin-top:18px"><a class="btn o" href="#ulasan">${two('Tulis ulasan','Write a review')}</a></p></div>`;
+  $('homefaq').innerHTML=`<div class="wrap" style="max-width:820px">${head('FAQ',two('Pertanyaan yang sering muncul','Common questions'))}${FAQ.map(([q,a])=>`<details class="rv"><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('')}</div>`;
+  $('homelokasi').innerHTML=`<div class="wrap">${head(two('Lokasi & pengiriman','Location & delivery'),two('Ambil sendiri atau kami antar','Pick up or delivery'))}<div class="hgrid">${addrBox()}
+   ${box('🛵',two('Area antar','Delivery area'),two('Dalam GPI gratis ongkir (min. 1 paket). Luar GPI tergantung jarak.','Free inside GPI (min. 1 pack). Outside GPI by distance.'))}
+   ${box('🕖',two('Jam ambil/antar','Pickup & delivery hours'),two('Setiap hari','Daily')+' '+hm(CFG.open)+'–'+hm(CFG.close))}
+   ${box('💬','WhatsApp',`<a href="${waUrl(two('Halo Lin Bakery','Hello Lin Bakery'))}" target="_blank" rel="noopener">${esc(CFG.waShow)}</a>`)}</div></div>`;
+  const ct=document.querySelector('#kontak .ct');
+  if(ct){const old=ct.querySelector('.addr-card');if(old)old.remove();if(CFG.alamat)ct.insertAdjacentHTML('afterbegin',`<div class="ci addr-card"><i>📍</i><h3>${two('Alamat','Address')}</h3><p>${esc(CFG.alamat)}<br><a href="${mapUrl()}" target="_blank" rel="noopener">${two('Buka di Maps','Open in Maps')}</a></p></div>`)}
+  observeRV();
+ }
+ const rs=renderStatic;renderStatic=function(){rs.apply(this,arguments);renderMore()};
+ renderMore();
+
+ /* ulasan dikirim ke WhatsApp toko, tanpa perlu login */
+ $('rvs').insertAdjacentHTML('afterend',`<form class="wrv" id="wrv"><b>${two('Kirim ulasanmu','Send your review')}</b>
+  <div class="stars" role="radiogroup" aria-label="Rating">${[5,4,3,2,1].map(n=>`<input type="radio" name="rt" id="st${n}" value="${n}" required><label for="st${n}" title="${n}">★</label>`).join('')}</div>
+  <input name="nm" required maxlength="40" placeholder="${two('Namamu','Your name')}" aria-label="${two('Nama','Name')}">
+  <textarea name="tx" rows="3" required minlength="5" maxlength="400" placeholder="${two('Rasanya gimana?','How was it?')}" aria-label="${two('Ulasan','Review')}"></textarea>
+  <button class="btn" type="submit">${two('Kirim lewat WhatsApp','Send via WhatsApp')}</button></form>`);
+ const sendRev=(nm,rt,tx)=>window.open(waUrl(`⭐ *ULASAN — Lin Bakery*\n${'★'.repeat(rt)}${'☆'.repeat(5-rt)}\n${tx}\n— ${nm}`),'_blank');
+ $('wrv').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements;sendRev(f.nm.value.trim(),+f.rt.value,f.tx.value.trim());toast(two('Lanjutkan kirim di WhatsApp ya','Finish sending in WhatsApp'))});
+ const sr=saveRev;saveRev=function(code,rt,txt){sr.apply(this,arguments);sendRev((me()||{}).name||'-',rt,txt+'\n('+code+')')};
+
+ /* Lin Club: email ikut dikirim ke WhatsApp toko */
+ const ss=saveSub;saveSub=function(em){ss.apply(this,arguments);const v=String(em||'').trim().toLowerCase();if(emailOk(v))window.open(waUrl(two('Halo, saya mau gabung Lin Club. Email: ','Hi, I want to join Lin Club. Email: ')+v),'_blank')};
+
+ /* menu HP mengecil saat digulir */
+ let mini=false;
+ addEventListener('scroll',()=>{const b=$('tabbar');if(!b)return;const m=mini?scrollY>40:scrollY>140;if(m!==mini){mini=m;b.classList.toggle('mini',m)}},{passive:true});
+})();
 </script>
 </body>
 </html>
